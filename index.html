@@ -393,6 +393,7 @@ function renderCrystalium(symbol){
     action.append(link);
    }
    action.hidden=!action.childElementCount;
+   action.dataset.phase=phase.material_id;action.dataset.model=model;action.dataset.label=models[model];
    action.dataset.facets=bundle?bundle.facets.join(' '):'';
    $('phase-ranking').innerHTML=ranking();
    for(const item of $('phase-ranking').querySelectorAll('[data-series]'))item.classList.toggle('active',item.dataset.series===model);
@@ -877,7 +878,13 @@ function setView(name){
   const desc=$('slab-description'),action=$('surface-source-action');
   desc.append(' · '+entry.provenance.model);
   if(action?.firstElementChild&&(!action.dataset.facets||action.dataset.facets.split(' ').includes(selectedFacet.facet))){
-   desc.append(document.createElement('br'),action.firstElementChild.cloneNode(true));
+   const link=action.firstElementChild.cloneNode(true);
+   const file=action.dataset.phase&&DB.surface_reproduction?.[action.dataset.phase]?.[action.dataset.model]?.facet_files?.[selectedFacet.facet];
+   if(file){
+    link.href=file;
+    link.textContent=action.dataset.label+' · ('+selectedFacet.facet+') 계산 파일 다운로드';
+   }
+   desc.append(document.createElement('br'),link);
   }
  }
  const matches=name==='slab'&&selectedFacet?DB.records.filter(r=>r.kind==='interface'&&r.conditions.builder?.film_facet===selectedFacet.facet&&r.materials[1]===entry.materials[0]):[];

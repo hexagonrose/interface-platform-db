@@ -6,7 +6,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-124-omni-111.zip",
+        "100": "04_surface_reproduction/mp-124-omni-100.zip",
+        "110": "04_surface_reproduction/mp-124-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-124-nano.zip",
@@ -14,7 +19,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-124-nano-111.zip",
+        "100": "04_surface_reproduction/mp-124-nano-100.zip",
+        "110": "04_surface_reproduction/mp-124-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-124-mace.zip",
@@ -22,7 +32,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-124-mace-111.zip",
+        "100": "04_surface_reproduction/mp-124-mace-100.zip",
+        "110": "04_surface_reproduction/mp-124-mace-110.zip"
+      }
     }
   },
   "mp-134": {
@@ -35,7 +50,15 @@
         "210",
         "211",
         "221"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-134-omni-100.zip",
+        "110": "04_surface_reproduction/mp-134-omni-110.zip",
+        "111": "04_surface_reproduction/mp-134-omni-111.zip",
+        "210": "04_surface_reproduction/mp-134-omni-210.zip",
+        "211": "04_surface_reproduction/mp-134-omni-211.zip",
+        "221": "04_surface_reproduction/mp-134-omni-221.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-134-nano.zip",
@@ -46,7 +69,15 @@
         "210",
         "211",
         "221"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-134-nano-100.zip",
+        "110": "04_surface_reproduction/mp-134-nano-110.zip",
+        "111": "04_surface_reproduction/mp-134-nano-111.zip",
+        "210": "04_surface_reproduction/mp-134-nano-210.zip",
+        "211": "04_surface_reproduction/mp-134-nano-211.zip",
+        "221": "04_surface_reproduction/mp-134-nano-221.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-134-mace.zip",
@@ -57,7 +88,15 @@
         "210",
         "211",
         "221"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-134-mace-100.zip",
+        "110": "04_surface_reproduction/mp-134-mace-110.zip",
+        "111": "04_surface_reproduction/mp-134-mace-111.zip",
+        "210": "04_surface_reproduction/mp-134-mace-210.zip",
+        "211": "04_surface_reproduction/mp-134-mace-211.zip",
+        "221": "04_surface_reproduction/mp-134-mace-221.zip"
+      }
     }
   },
   "mp-81": {
@@ -67,7 +106,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-81-omni-111.zip",
+        "100": "04_surface_reproduction/mp-81-omni-100.zip",
+        "110": "04_surface_reproduction/mp-81-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-81-nano.zip",
@@ -75,7 +119,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-81-nano-111.zip",
+        "100": "04_surface_reproduction/mp-81-nano-100.zip",
+        "110": "04_surface_reproduction/mp-81-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-81-mace.zip",
@@ -83,7 +132,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-81-mace-111.zip",
+        "100": "04_surface_reproduction/mp-81-mace-100.zip",
+        "110": "04_surface_reproduction/mp-81-mace-110.zip"
+      }
     }
   },
   "mp-122": {
@@ -93,7 +147,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-122-omni-111.zip",
+        "100": "04_surface_reproduction/mp-122-omni-100.zip",
+        "110": "04_surface_reproduction/mp-122-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-122-nano.zip",
@@ -101,7 +160,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-122-nano-111.zip",
+        "100": "04_surface_reproduction/mp-122-nano-100.zip",
+        "110": "04_surface_reproduction/mp-122-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-122-mace.zip",
@@ -109,7 +173,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-122-mace-111.zip",
+        "100": "04_surface_reproduction/mp-122-mace-100.zip",
+        "110": "04_surface_reproduction/mp-122-mace-110.zip"
+      }
     }
   },
   "mp-87": {
@@ -120,7 +189,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-87-omni-001.zip",
+        "100": "04_surface_reproduction/mp-87-omni-100.zip",
+        "110": "04_surface_reproduction/mp-87-omni-110.zip",
+        "101": "04_surface_reproduction/mp-87-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-87-nano.zip",
@@ -129,7 +204,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-87-nano-001.zip",
+        "100": "04_surface_reproduction/mp-87-nano-100.zip",
+        "110": "04_surface_reproduction/mp-87-nano-110.zip",
+        "101": "04_surface_reproduction/mp-87-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-87-mace.zip",
@@ -138,7 +219,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-87-mace-001.zip",
+        "100": "04_surface_reproduction/mp-87-mace-100.zip",
+        "110": "04_surface_reproduction/mp-87-mace-110.zip",
+        "101": "04_surface_reproduction/mp-87-mace-101.zip"
+      }
     }
   },
   "mp-45": {
@@ -148,7 +235,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-45-omni-111.zip",
+        "100": "04_surface_reproduction/mp-45-omni-100.zip",
+        "110": "04_surface_reproduction/mp-45-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-45-nano.zip",
@@ -156,7 +248,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-45-nano-111.zip",
+        "100": "04_surface_reproduction/mp-45-nano-100.zip",
+        "110": "04_surface_reproduction/mp-45-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-45-mace.zip",
@@ -164,7 +261,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-45-mace-111.zip",
+        "100": "04_surface_reproduction/mp-45-mace-100.zip",
+        "110": "04_surface_reproduction/mp-45-mace-110.zip"
+      }
     }
   },
   "mp-94": {
@@ -175,7 +277,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-94-omni-001.zip",
+        "100": "04_surface_reproduction/mp-94-omni-100.zip",
+        "110": "04_surface_reproduction/mp-94-omni-110.zip",
+        "101": "04_surface_reproduction/mp-94-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-94-nano.zip",
@@ -184,7 +292,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-94-nano-001.zip",
+        "100": "04_surface_reproduction/mp-94-nano-100.zip",
+        "110": "04_surface_reproduction/mp-94-nano-110.zip",
+        "101": "04_surface_reproduction/mp-94-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-94-mace.zip",
@@ -193,7 +307,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-94-mace-001.zip",
+        "100": "04_surface_reproduction/mp-94-mace-100.zip",
+        "110": "04_surface_reproduction/mp-94-mace-110.zip",
+        "101": "04_surface_reproduction/mp-94-mace-101.zip"
+      }
     }
   },
   "mp-54": {
@@ -204,7 +324,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-54-omni-001.zip",
+        "100": "04_surface_reproduction/mp-54-omni-100.zip",
+        "110": "04_surface_reproduction/mp-54-omni-110.zip",
+        "101": "04_surface_reproduction/mp-54-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-54-nano.zip",
@@ -213,7 +339,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-54-nano-001.zip",
+        "100": "04_surface_reproduction/mp-54-nano-100.zip",
+        "110": "04_surface_reproduction/mp-54-nano-110.zip",
+        "101": "04_surface_reproduction/mp-54-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-54-mace.zip",
@@ -222,7 +354,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-54-mace-001.zip",
+        "100": "04_surface_reproduction/mp-54-mace-100.zip",
+        "110": "04_surface_reproduction/mp-54-mace-110.zip",
+        "101": "04_surface_reproduction/mp-54-mace-101.zip"
+      }
     }
   },
   "mp-90": {
@@ -232,7 +370,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-90-omni-111.zip",
+        "100": "04_surface_reproduction/mp-90-omni-100.zip",
+        "110": "04_surface_reproduction/mp-90-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-90-nano.zip",
@@ -240,7 +383,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-90-nano-111.zip",
+        "100": "04_surface_reproduction/mp-90-nano-100.zip",
+        "110": "04_surface_reproduction/mp-90-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-90-mace.zip",
@@ -248,7 +396,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-90-mace-111.zip",
+        "100": "04_surface_reproduction/mp-90-mace-100.zip",
+        "110": "04_surface_reproduction/mp-90-mace-110.zip"
+      }
     }
   },
   "mp-30": {
@@ -261,7 +414,15 @@
         "210",
         "211",
         "221"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-30-omni-111.zip",
+        "100": "04_surface_reproduction/mp-30-omni-100.zip",
+        "110": "04_surface_reproduction/mp-30-omni-110.zip",
+        "210": "04_surface_reproduction/mp-30-omni-210.zip",
+        "211": "04_surface_reproduction/mp-30-omni-211.zip",
+        "221": "04_surface_reproduction/mp-30-omni-221.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-30-nano.zip",
@@ -272,7 +433,15 @@
         "210",
         "211",
         "221"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-30-nano-111.zip",
+        "100": "04_surface_reproduction/mp-30-nano-100.zip",
+        "110": "04_surface_reproduction/mp-30-nano-110.zip",
+        "210": "04_surface_reproduction/mp-30-nano-210.zip",
+        "211": "04_surface_reproduction/mp-30-nano-211.zip",
+        "221": "04_surface_reproduction/mp-30-nano-221.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-30-mace.zip",
@@ -283,7 +452,15 @@
         "210",
         "211",
         "221"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-30-mace-111.zip",
+        "100": "04_surface_reproduction/mp-30-mace-100.zip",
+        "110": "04_surface_reproduction/mp-30-mace-110.zip",
+        "210": "04_surface_reproduction/mp-30-mace-210.zip",
+        "211": "04_surface_reproduction/mp-30-mace-211.zip",
+        "221": "04_surface_reproduction/mp-30-mace-221.zip"
+      }
     }
   },
   "mp-13": {
@@ -293,7 +470,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-13-omni-111.zip",
+        "100": "04_surface_reproduction/mp-13-omni-100.zip",
+        "110": "04_surface_reproduction/mp-13-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-13-nano.zip",
@@ -301,7 +483,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-13-nano-111.zip",
+        "100": "04_surface_reproduction/mp-13-nano-100.zip",
+        "110": "04_surface_reproduction/mp-13-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-13-mace.zip",
@@ -309,7 +496,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-13-mace-111.zip",
+        "100": "04_surface_reproduction/mp-13-mace-100.zip",
+        "110": "04_surface_reproduction/mp-13-mace-110.zip"
+      }
     }
   },
   "mp-103": {
@@ -320,7 +512,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-103-omni-001.zip",
+        "100": "04_surface_reproduction/mp-103-omni-100.zip",
+        "110": "04_surface_reproduction/mp-103-omni-110.zip",
+        "101": "04_surface_reproduction/mp-103-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-103-nano.zip",
@@ -329,7 +527,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-103-nano-001.zip",
+        "100": "04_surface_reproduction/mp-103-nano-100.zip",
+        "110": "04_surface_reproduction/mp-103-nano-110.zip",
+        "101": "04_surface_reproduction/mp-103-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-103-mace.zip",
@@ -338,7 +542,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-103-mace-001.zip",
+        "100": "04_surface_reproduction/mp-103-mace-100.zip",
+        "110": "04_surface_reproduction/mp-103-mace-110.zip",
+        "101": "04_surface_reproduction/mp-103-mace-101.zip"
+      }
     }
   },
   "mp-101": {
@@ -348,7 +558,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-101-omni-111.zip",
+        "100": "04_surface_reproduction/mp-101-omni-100.zip",
+        "110": "04_surface_reproduction/mp-101-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-101-nano.zip",
@@ -356,7 +571,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-101-nano-111.zip",
+        "100": "04_surface_reproduction/mp-101-nano-100.zip",
+        "110": "04_surface_reproduction/mp-101-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-101-mace.zip",
@@ -364,7 +584,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-101-mace-111.zip",
+        "100": "04_surface_reproduction/mp-101-mace-100.zip",
+        "110": "04_surface_reproduction/mp-101-mace-110.zip"
+      }
     }
   },
   "mp-58": {
@@ -374,7 +599,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-58-omni-111.zip",
+        "100": "04_surface_reproduction/mp-58-omni-100.zip",
+        "110": "04_surface_reproduction/mp-58-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-58-nano.zip",
@@ -382,7 +612,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-58-nano-111.zip",
+        "100": "04_surface_reproduction/mp-58-nano-100.zip",
+        "110": "04_surface_reproduction/mp-58-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-58-mace.zip",
@@ -390,7 +625,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-58-mace-111.zip",
+        "100": "04_surface_reproduction/mp-58-mace-100.zip",
+        "110": "04_surface_reproduction/mp-58-mace-110.zip"
+      }
     }
   },
   "mp-135": {
@@ -400,7 +640,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-135-omni-111.zip",
+        "100": "04_surface_reproduction/mp-135-omni-100.zip",
+        "110": "04_surface_reproduction/mp-135-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-135-nano.zip",
@@ -408,7 +653,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-135-nano-111.zip",
+        "100": "04_surface_reproduction/mp-135-nano-100.zip",
+        "110": "04_surface_reproduction/mp-135-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-135-mace.zip",
@@ -416,7 +666,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-135-mace-111.zip",
+        "100": "04_surface_reproduction/mp-135-mace-100.zip",
+        "110": "04_surface_reproduction/mp-135-mace-110.zip"
+      }
     }
   },
   "mp-153": {
@@ -427,7 +682,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-153-omni-001.zip",
+        "100": "04_surface_reproduction/mp-153-omni-100.zip",
+        "110": "04_surface_reproduction/mp-153-omni-110.zip",
+        "101": "04_surface_reproduction/mp-153-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-153-nano.zip",
@@ -436,7 +697,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-153-nano-001.zip",
+        "100": "04_surface_reproduction/mp-153-nano-100.zip",
+        "110": "04_surface_reproduction/mp-153-nano-110.zip",
+        "101": "04_surface_reproduction/mp-153-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-153-mace.zip",
@@ -445,7 +712,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-153-mace-001.zip",
+        "100": "04_surface_reproduction/mp-153-mace-100.zip",
+        "110": "04_surface_reproduction/mp-153-mace-110.zip",
+        "101": "04_surface_reproduction/mp-153-mace-101.zip"
+      }
     }
   },
   "mp-35": {
@@ -454,7 +727,11 @@
       "facets": [
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-35-omni-100.zip",
+        "110": "04_surface_reproduction/mp-35-omni-110.zip"
+      }
     }
   },
   "mp-129": {
@@ -464,7 +741,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-129-omni-111.zip",
+        "100": "04_surface_reproduction/mp-129-omni-100.zip",
+        "110": "04_surface_reproduction/mp-129-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-129-nano.zip",
@@ -472,7 +754,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-129-nano-111.zip",
+        "100": "04_surface_reproduction/mp-129-nano-100.zip",
+        "110": "04_surface_reproduction/mp-129-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-129-mace.zip",
@@ -480,7 +767,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-129-mace-111.zip",
+        "100": "04_surface_reproduction/mp-129-mace-100.zip",
+        "110": "04_surface_reproduction/mp-129-mace-110.zip"
+      }
     }
   },
   "mp-127": {
@@ -490,7 +782,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-127-omni-111.zip",
+        "100": "04_surface_reproduction/mp-127-omni-100.zip",
+        "110": "04_surface_reproduction/mp-127-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-127-nano.zip",
@@ -498,7 +795,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-127-nano-111.zip",
+        "100": "04_surface_reproduction/mp-127-nano-100.zip",
+        "110": "04_surface_reproduction/mp-127-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-127-mace.zip",
@@ -506,7 +808,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-127-mace-111.zip",
+        "100": "04_surface_reproduction/mp-127-mace-100.zip",
+        "110": "04_surface_reproduction/mp-127-mace-110.zip"
+      }
     }
   },
   "mp-75": {
@@ -516,7 +823,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-75-omni-111.zip",
+        "100": "04_surface_reproduction/mp-75-omni-100.zip",
+        "110": "04_surface_reproduction/mp-75-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-75-nano.zip",
@@ -524,7 +836,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-75-nano-111.zip",
+        "100": "04_surface_reproduction/mp-75-nano-100.zip",
+        "110": "04_surface_reproduction/mp-75-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-75-mace.zip",
@@ -532,7 +849,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-75-mace-111.zip",
+        "100": "04_surface_reproduction/mp-75-mace-100.zip",
+        "110": "04_surface_reproduction/mp-75-mace-110.zip"
+      }
     }
   },
   "mp-23": {
@@ -542,7 +864,12 @@
         "100",
         "110",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-23-omni-100.zip",
+        "110": "04_surface_reproduction/mp-23-omni-110.zip",
+        "111": "04_surface_reproduction/mp-23-omni-111.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-23-nano.zip",
@@ -550,7 +877,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-23-nano-111.zip",
+        "100": "04_surface_reproduction/mp-23-nano-100.zip",
+        "110": "04_surface_reproduction/mp-23-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-23-mace.zip",
@@ -558,7 +890,12 @@
         "100",
         "110",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-23-mace-100.zip",
+        "110": "04_surface_reproduction/mp-23-mace-110.zip",
+        "111": "04_surface_reproduction/mp-23-mace-111.zip"
+      }
     }
   },
   "mp-49": {
@@ -569,7 +906,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-49-omni-001.zip",
+        "100": "04_surface_reproduction/mp-49-omni-100.zip",
+        "110": "04_surface_reproduction/mp-49-omni-110.zip",
+        "101": "04_surface_reproduction/mp-49-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-49-nano.zip",
@@ -578,7 +921,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-49-nano-001.zip",
+        "100": "04_surface_reproduction/mp-49-nano-100.zip",
+        "110": "04_surface_reproduction/mp-49-nano-110.zip",
+        "101": "04_surface_reproduction/mp-49-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-49-mace.zip",
@@ -587,7 +936,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-49-mace-001.zip",
+        "100": "04_surface_reproduction/mp-49-mace-100.zip",
+        "110": "04_surface_reproduction/mp-49-mace-110.zip",
+        "101": "04_surface_reproduction/mp-49-mace-101.zip"
+      }
     }
   },
   "mp-20483": {
@@ -597,7 +952,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-20483-omni-111.zip",
+        "100": "04_surface_reproduction/mp-20483-omni-100.zip",
+        "110": "04_surface_reproduction/mp-20483-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-20483-nano.zip",
@@ -605,7 +965,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-20483-nano-111.zip",
+        "100": "04_surface_reproduction/mp-20483-nano-100.zip",
+        "110": "04_surface_reproduction/mp-20483-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-20483-mace.zip",
@@ -613,7 +978,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-20483-mace-111.zip",
+        "100": "04_surface_reproduction/mp-20483-mace-100.zip",
+        "110": "04_surface_reproduction/mp-20483-mace-110.zip"
+      }
     }
   },
   "mp-2": {
@@ -623,7 +993,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-2-omni-111.zip",
+        "100": "04_surface_reproduction/mp-2-omni-100.zip",
+        "110": "04_surface_reproduction/mp-2-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-2-nano.zip",
@@ -631,7 +1006,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-2-nano-111.zip",
+        "100": "04_surface_reproduction/mp-2-nano-100.zip",
+        "110": "04_surface_reproduction/mp-2-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-2-mace.zip",
@@ -639,7 +1019,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-2-mace-111.zip",
+        "100": "04_surface_reproduction/mp-2-mace-100.zip",
+        "110": "04_surface_reproduction/mp-2-mace-110.zip"
+      }
     }
   },
   "mp-126": {
@@ -649,7 +1034,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-126-omni-111.zip",
+        "100": "04_surface_reproduction/mp-126-omni-100.zip",
+        "110": "04_surface_reproduction/mp-126-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-126-nano.zip",
@@ -657,7 +1047,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-126-nano-111.zip",
+        "100": "04_surface_reproduction/mp-126-nano-100.zip",
+        "110": "04_surface_reproduction/mp-126-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-126-mace.zip",
@@ -665,7 +1060,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-126-mace-111.zip",
+        "100": "04_surface_reproduction/mp-126-mace-100.zip",
+        "110": "04_surface_reproduction/mp-126-mace-110.zip"
+      }
     }
   },
   "mp-70": {
@@ -675,14 +1075,23 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-70-omni-111.zip",
+        "100": "04_surface_reproduction/mp-70-omni-100.zip",
+        "110": "04_surface_reproduction/mp-70-omni-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-70-mace.zip",
       "facets": [
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-70-mace-100.zip",
+        "110": "04_surface_reproduction/mp-70-mace-110.zip"
+      }
     }
   },
   "mp-8": {
@@ -693,7 +1102,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-8-omni-001.zip",
+        "100": "04_surface_reproduction/mp-8-omni-100.zip",
+        "110": "04_surface_reproduction/mp-8-omni-110.zip",
+        "101": "04_surface_reproduction/mp-8-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-8-nano.zip",
@@ -702,7 +1117,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-8-nano-001.zip",
+        "100": "04_surface_reproduction/mp-8-nano-100.zip",
+        "110": "04_surface_reproduction/mp-8-nano-110.zip",
+        "101": "04_surface_reproduction/mp-8-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-8-mace.zip",
@@ -711,7 +1132,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-8-mace-001.zip",
+        "100": "04_surface_reproduction/mp-8-mace-100.zip",
+        "110": "04_surface_reproduction/mp-8-mace-110.zip",
+        "101": "04_surface_reproduction/mp-8-mace-101.zip"
+      }
     }
   },
   "mp-74": {
@@ -721,7 +1148,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-74-omni-111.zip",
+        "100": "04_surface_reproduction/mp-74-omni-100.zip",
+        "110": "04_surface_reproduction/mp-74-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-74-nano.zip",
@@ -729,7 +1161,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-74-nano-111.zip",
+        "100": "04_surface_reproduction/mp-74-nano-100.zip",
+        "110": "04_surface_reproduction/mp-74-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-74-mace.zip",
@@ -737,7 +1174,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-74-mace-111.zip",
+        "100": "04_surface_reproduction/mp-74-mace-100.zip",
+        "110": "04_surface_reproduction/mp-74-mace-110.zip"
+      }
     }
   },
   "mp-33": {
@@ -748,7 +1190,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-33-omni-001.zip",
+        "100": "04_surface_reproduction/mp-33-omni-100.zip",
+        "110": "04_surface_reproduction/mp-33-omni-110.zip",
+        "101": "04_surface_reproduction/mp-33-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-33-nano.zip",
@@ -757,7 +1205,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-33-nano-001.zip",
+        "100": "04_surface_reproduction/mp-33-nano-100.zip",
+        "110": "04_surface_reproduction/mp-33-nano-110.zip",
+        "101": "04_surface_reproduction/mp-33-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-33-mace.zip",
@@ -766,7 +1220,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-33-mace-001.zip",
+        "100": "04_surface_reproduction/mp-33-mace-100.zip",
+        "110": "04_surface_reproduction/mp-33-mace-110.zip",
+        "101": "04_surface_reproduction/mp-33-mace-101.zip"
+      }
     }
   },
   "mp-67": {
@@ -777,7 +1237,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-67-omni-001.zip",
+        "100": "04_surface_reproduction/mp-67-omni-100.zip",
+        "110": "04_surface_reproduction/mp-67-omni-110.zip",
+        "101": "04_surface_reproduction/mp-67-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-67-nano.zip",
@@ -786,7 +1252,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-67-nano-001.zip",
+        "100": "04_surface_reproduction/mp-67-nano-100.zip",
+        "110": "04_surface_reproduction/mp-67-nano-110.zip",
+        "101": "04_surface_reproduction/mp-67-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-67-mace.zip",
@@ -795,7 +1267,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-67-mace-001.zip",
+        "100": "04_surface_reproduction/mp-67-mace-100.zip",
+        "110": "04_surface_reproduction/mp-67-mace-110.zip",
+        "101": "04_surface_reproduction/mp-67-mace-101.zip"
+      }
     }
   },
   "mp-149": {
@@ -805,7 +1283,12 @@
         "100",
         "110",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-149-omni-100.zip",
+        "110": "04_surface_reproduction/mp-149-omni-110.zip",
+        "111": "04_surface_reproduction/mp-149-omni-111.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-149-nano.zip",
@@ -813,7 +1296,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-149-nano-111.zip",
+        "100": "04_surface_reproduction/mp-149-nano-100.zip",
+        "110": "04_surface_reproduction/mp-149-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-149-mace.zip",
@@ -821,7 +1309,12 @@
         "100",
         "110",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "100": "04_surface_reproduction/mp-149-mace-100.zip",
+        "110": "04_surface_reproduction/mp-149-mace-110.zip",
+        "111": "04_surface_reproduction/mp-149-mace-111.zip"
+      }
     }
   },
   "mp-76": {
@@ -831,7 +1324,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-76-omni-111.zip",
+        "100": "04_surface_reproduction/mp-76-omni-100.zip",
+        "110": "04_surface_reproduction/mp-76-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-76-nano.zip",
@@ -839,7 +1337,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-76-nano-111.zip",
+        "100": "04_surface_reproduction/mp-76-nano-100.zip",
+        "110": "04_surface_reproduction/mp-76-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-76-mace.zip",
@@ -847,7 +1350,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-76-mace-111.zip",
+        "100": "04_surface_reproduction/mp-76-mace-100.zip",
+        "110": "04_surface_reproduction/mp-76-mace-110.zip"
+      }
     }
   },
   "mp-50": {
@@ -857,7 +1365,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-50-omni-111.zip",
+        "100": "04_surface_reproduction/mp-50-omni-100.zip",
+        "110": "04_surface_reproduction/mp-50-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-50-nano.zip",
@@ -865,7 +1378,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-50-nano-111.zip",
+        "100": "04_surface_reproduction/mp-50-nano-100.zip",
+        "110": "04_surface_reproduction/mp-50-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-50-mace.zip",
@@ -873,7 +1391,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-50-mace-111.zip",
+        "100": "04_surface_reproduction/mp-50-mace-100.zip",
+        "110": "04_surface_reproduction/mp-50-mace-110.zip"
+      }
     }
   },
   "mp-113": {
@@ -884,7 +1407,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-113-omni-001.zip",
+        "100": "04_surface_reproduction/mp-113-omni-100.zip",
+        "110": "04_surface_reproduction/mp-113-omni-110.zip",
+        "101": "04_surface_reproduction/mp-113-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-113-nano.zip",
@@ -893,7 +1422,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-113-nano-001.zip",
+        "100": "04_surface_reproduction/mp-113-nano-100.zip",
+        "110": "04_surface_reproduction/mp-113-nano-110.zip",
+        "101": "04_surface_reproduction/mp-113-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-113-mace.zip",
@@ -902,7 +1437,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-113-mace-001.zip",
+        "100": "04_surface_reproduction/mp-113-mace-100.zip",
+        "110": "04_surface_reproduction/mp-113-mace-110.zip",
+        "101": "04_surface_reproduction/mp-113-mace-101.zip"
+      }
     }
   },
   "mp-46": {
@@ -913,13 +1454,22 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-46-omni-001.zip",
+        "100": "04_surface_reproduction/mp-46-omni-100.zip",
+        "110": "04_surface_reproduction/mp-46-omni-110.zip",
+        "101": "04_surface_reproduction/mp-46-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-46-nano.zip",
       "facets": [
         "001"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-46-nano-001.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-46-mace.zip",
@@ -928,7 +1478,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-46-mace-001.zip",
+        "100": "04_surface_reproduction/mp-46-mace-100.zip",
+        "110": "04_surface_reproduction/mp-46-mace-110.zip",
+        "101": "04_surface_reproduction/mp-46-mace-101.zip"
+      }
     }
   },
   "mp-39": {
@@ -938,7 +1494,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-39-omni-111.zip",
+        "100": "04_surface_reproduction/mp-39-omni-100.zip",
+        "110": "04_surface_reproduction/mp-39-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-39-nano.zip",
@@ -946,7 +1507,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-39-nano-111.zip",
+        "100": "04_surface_reproduction/mp-39-nano-100.zip",
+        "110": "04_surface_reproduction/mp-39-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-39-mace.zip",
@@ -954,7 +1520,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-39-mace-111.zip",
+        "100": "04_surface_reproduction/mp-39-mace-100.zip",
+        "110": "04_surface_reproduction/mp-39-mace-110.zip"
+      }
     }
   },
   "mp-146": {
@@ -964,7 +1535,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-146-omni-111.zip",
+        "100": "04_surface_reproduction/mp-146-omni-100.zip",
+        "110": "04_surface_reproduction/mp-146-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-146-nano.zip",
@@ -972,7 +1548,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-146-nano-111.zip",
+        "100": "04_surface_reproduction/mp-146-nano-100.zip",
+        "110": "04_surface_reproduction/mp-146-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-146-mace.zip",
@@ -980,7 +1561,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-146-mace-111.zip",
+        "100": "04_surface_reproduction/mp-146-mace-100.zip",
+        "110": "04_surface_reproduction/mp-146-mace-110.zip"
+      }
     }
   },
   "mp-91": {
@@ -990,7 +1576,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-91-omni-111.zip",
+        "100": "04_surface_reproduction/mp-91-omni-100.zip",
+        "110": "04_surface_reproduction/mp-91-omni-110.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-91-nano.zip",
@@ -998,7 +1589,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-91-nano-111.zip",
+        "100": "04_surface_reproduction/mp-91-nano-100.zip",
+        "110": "04_surface_reproduction/mp-91-nano-110.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-91-mace.zip",
@@ -1006,7 +1602,12 @@
         "111",
         "100",
         "110"
-      ]
+      ],
+      "facet_files": {
+        "111": "04_surface_reproduction/mp-91-mace-111.zip",
+        "100": "04_surface_reproduction/mp-91-mace-100.zip",
+        "110": "04_surface_reproduction/mp-91-mace-110.zip"
+      }
     }
   },
   "mp-112": {
@@ -1017,7 +1618,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-112-omni-001.zip",
+        "100": "04_surface_reproduction/mp-112-omni-100.zip",
+        "110": "04_surface_reproduction/mp-112-omni-110.zip",
+        "101": "04_surface_reproduction/mp-112-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-112-nano.zip",
@@ -1026,7 +1633,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-112-nano-001.zip",
+        "100": "04_surface_reproduction/mp-112-nano-100.zip",
+        "110": "04_surface_reproduction/mp-112-nano-110.zip",
+        "101": "04_surface_reproduction/mp-112-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-112-mace.zip",
@@ -1035,7 +1648,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-112-mace-001.zip",
+        "100": "04_surface_reproduction/mp-112-mace-100.zip",
+        "110": "04_surface_reproduction/mp-112-mace-110.zip",
+        "101": "04_surface_reproduction/mp-112-mace-101.zip"
+      }
     }
   },
   "mp-79": {
@@ -1048,7 +1667,15 @@
         "101",
         "102",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-79-omni-001.zip",
+        "100": "04_surface_reproduction/mp-79-omni-100.zip",
+        "110": "04_surface_reproduction/mp-79-omni-110.zip",
+        "101": "04_surface_reproduction/mp-79-omni-101.zip",
+        "102": "04_surface_reproduction/mp-79-omni-102.zip",
+        "111": "04_surface_reproduction/mp-79-omni-111.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-79-nano.zip",
@@ -1059,7 +1686,15 @@
         "101",
         "102",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-79-nano-001.zip",
+        "100": "04_surface_reproduction/mp-79-nano-100.zip",
+        "110": "04_surface_reproduction/mp-79-nano-110.zip",
+        "101": "04_surface_reproduction/mp-79-nano-101.zip",
+        "102": "04_surface_reproduction/mp-79-nano-102.zip",
+        "111": "04_surface_reproduction/mp-79-nano-111.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-79-mace.zip",
@@ -1070,7 +1705,15 @@
         "101",
         "102",
         "111"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-79-mace-001.zip",
+        "100": "04_surface_reproduction/mp-79-mace-100.zip",
+        "110": "04_surface_reproduction/mp-79-mace-110.zip",
+        "101": "04_surface_reproduction/mp-79-mace-101.zip",
+        "102": "04_surface_reproduction/mp-79-mace-102.zip",
+        "111": "04_surface_reproduction/mp-79-mace-111.zip"
+      }
     }
   },
   "mp-131": {
@@ -1081,7 +1724,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-131-omni-001.zip",
+        "100": "04_surface_reproduction/mp-131-omni-100.zip",
+        "110": "04_surface_reproduction/mp-131-omni-110.zip",
+        "101": "04_surface_reproduction/mp-131-omni-101.zip"
+      }
     },
     "nano": {
       "file": "04_surface_reproduction/mp-131-nano.zip",
@@ -1090,7 +1739,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-131-nano-001.zip",
+        "100": "04_surface_reproduction/mp-131-nano-100.zip",
+        "110": "04_surface_reproduction/mp-131-nano-110.zip",
+        "101": "04_surface_reproduction/mp-131-nano-101.zip"
+      }
     },
     "mace": {
       "file": "04_surface_reproduction/mp-131-mace.zip",
@@ -1099,7 +1754,13 @@
         "100",
         "110",
         "101"
-      ]
+      ],
+      "facet_files": {
+        "001": "04_surface_reproduction/mp-131-mace-001.zip",
+        "100": "04_surface_reproduction/mp-131-mace-100.zip",
+        "110": "04_surface_reproduction/mp-131-mace-110.zip",
+        "101": "04_surface_reproduction/mp-131-mace-101.zip"
+      }
     }
   }
 }
