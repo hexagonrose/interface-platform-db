@@ -101,11 +101,16 @@ def build(out):
     periodic = json.loads((periodic_dir / 'references.json').read_text())
     for key, ref in periodic.items():
         parent = records[key]
-        require(parent['materials'] == ['Cu', 'Ni'] and ref['checkpoint_sha256'] == parent['provenance']['checkpoint_sha256'], 'invalid periodic reference')
-        structure = periodic_dir / (key.removeprefix('builder-').removesuffix('-c1') + '.extxyz')
-        require(ref['structure_file'] == str(structure.relative_to(ROOT)) and hashlib.sha256(structure.read_bytes()).hexdigest() == ref['structure_sha256'], 'periodic structure mismatch')
-        excess = ref['energy_eV'] - ref['n_Cu']*ref['bulk_Cu_eV_atom'] - ref['n_Ni']*ref['bulk_Ni_eV_atom']
-        require(ref['interfaces'] == 2 and ref['gap_A'] > 0 and abs(ref['gamma_J_m2'] - excess*16.02176634/(2*ref['area_A2'])) < 1e-7, 'periodic energy mismatch')
+        materials = parent['materials']
+        require(materials in (['Cu','Ni'], ['Al','Zn']) and ref['checkpoint_sha256'] == parent['provenance']['checkpoint_sha256'], 'invalid periodic reference')
+        variants = ref.get('branches', [ref])
+        if 'branches' in ref:
+            require('gamma_J_m2' not in ref and len({v['initial_gap_A'] for v in variants}) == len(variants) >= 2, 'invalid periodic branches')
+        for v in variants:
+            structure = ROOT / v['structure_file']
+            require(structure.parent == periodic_dir and structure.suffix == '.extxyz' and hashlib.sha256(structure.read_bytes()).hexdigest() == v['structure_sha256'], 'periodic structure mismatch')
+            excess = v['energy_eV'] - sum(v['n_'+el]*v['bulk_'+el+'_eV_atom'] for el in materials)
+            require(ref['interfaces'] == 2 and v['gap_A'] > 0 and abs(v['gamma_J_m2'] - excess*16.02176634/(2*ref['area_A2'])) < 1e-7, 'periodic energy mismatch')
     shutil.copytree(periodic_dir, out / periodic_dir.name, dirs_exist_ok=True)
     db['periodic_interfaces'] = periodic
     db['records'] = list(records.values())

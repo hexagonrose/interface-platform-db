@@ -82,5 +82,93 @@
     "structure_file": "03_periodic_interface/cu110-ni100.extxyz",
     "structure_sha256": "848f24d6b8e450241b02b4a59227f97199670e5e02cef1e1ad01fbd3865989f6",
     "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64"
+  },
+  "builder-al111-zn001-c4": {
+    "model": "SevenNet-Omni(MPA)",
+    "method": "periodic_normal_relax",
+    "interfaces": 2,
+    "unit": "J/m²",
+    "area_A2": 113.0593617553374,
+    "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64",
+    "gamma_J_m2": 0.2538938513218554,
+    "gap_A": 2.277456285694998,
+    "n_Al": 432,
+    "n_Zn": 456,
+    "energy_eV": -2193.101640339206,
+    "bulk_Al_eV_atom": -3.749361515045166,
+    "bulk_Zn_eV_atom": -1.2652647495269775,
+    "structure_file": "03_periodic_interface/al111-zn001-c4_t2_2.279.extxyz",
+    "structure_sha256": "124894bcc41c13c81b098cd427cae3e46ddbc1f678d24564da946a472b187393",
+    "initial_gap_A": 2.279
+  },
+  "builder-al110-zn110-c1": {
+    "model": "SevenNet-Omni(MPA)",
+    "method": "periodic_normal_relax",
+    "interfaces": 2,
+    "unit": "J/m²",
+    "area_A2": 69.23443673632791,
+    "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64",
+    "branches": [
+      {
+        "gamma_J_m2": 0.4457251420294803,
+        "gap_A": 1.2831569155730853,
+        "n_Al": 192,
+        "n_Zn": 204,
+        "energy_eV": -974.1538833411153,
+        "bulk_Al_eV_atom": -3.749361515045166,
+        "bulk_Zn_eV_atom": -1.2653366327285767,
+        "structure_file": "03_periodic_interface/al110-zn110-c1_t2_1.313.extxyz",
+        "structure_sha256": "433de0a23e13b95dc5818d8714e339019e932d6d0913aa12e5742138839a3c14",
+        "initial_gap_A": 1.313
+      },
+      {
+        "gamma_J_m2": 0.44886690046796407,
+        "gap_A": 1.302471237898831,
+        "n_Al": 192,
+        "n_Zn": 204,
+        "energy_eV": -974.1267305451956,
+        "bulk_Al_eV_atom": -3.749361515045166,
+        "bulk_Zn_eV_atom": -1.2653366327285767,
+        "structure_file": "03_periodic_interface/al110-zn110-c1_t2_2.200.extxyz",
+        "structure_sha256": "7c8cd45e6ad92e278d4f5a1bb62ae034ab99fd3c7dfceb5d2597b82c61ad0176",
+        "initial_gap_A": 2.2
+      }
+    ]
+  },
+  "builder-al100-zn100-c1": {
+    "model": "SevenNet-Omni(MPA)",
+    "method": "periodic_normal_relax",
+    "interfaces": 2,
+    "unit": "J/m²",
+    "area_A2": 65.2748529438513,
+    "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64",
+    "gamma_J_m2": 0.36136374354755924,
+    "gap_A": 1.9801592798529537,
+    "n_Al": 208,
+    "n_Zn": 190,
+    "energy_eV": -1016.1923539404798,
+    "bulk_Al_eV_atom": -3.749361515045166,
+    "bulk_Zn_eV_atom": -1.259313941001892,
+    "structure_file": "03_periodic_interface/al100-zn100-c1_t2_1.964.extxyz",
+    "structure_sha256": "32c1ff3d0d578946a9c5e2a9619a907d1328072ba9b7f0e76ae0d59c01095638",
+    "initial_gap_A": 1.964
+  },
+  "builder-al210-zn001-c1": {
+    "model": "SevenNet-Omni(MPA)",
+    "method": "periodic_normal_relax",
+    "interfaces": 2,
+    "unit": "J/m²",
+    "area_A2": 72.9795042018769,
+    "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64",
+    "gamma_J_m2": 0.4339982766264361,
+    "gap_A": 1.3433061042133327,
+    "n_Al": 272,
+    "n_Zn": 576,
+    "energy_eV": -1744.286330434271,
+    "bulk_Al_eV_atom": -3.749361515045166,
+    "bulk_Zn_eV_atom": -1.2646071910858154,
+    "structure_file": "03_periodic_interface/al210-zn001-c1_t6_1.311.extxyz",
+    "structure_sha256": "6635ed9e8cfc4056b41ce13426470015ebbe29cb88ffaa0f8a56d0dcfda59638",
+    "initial_gap_A": 1.311
   }
 }

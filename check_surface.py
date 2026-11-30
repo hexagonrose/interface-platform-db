@@ -75,9 +75,16 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
         for key, ref in periodic.items():
             page.goto(url+'#'+key+'?view=overview')
             chart = page.get_by_role('region', name='무진공 기준 계면에너지')
-            expect(chart.locator(f'[data-facet-record="{key}"] strong')).to_contain_text(f"{ref['gamma_J_m2']:.3f}")
-            expect(chart).to_contain_text(f"{ref['gap_A']:.3f} Å")
-            expect(chart.get_by_role('link')).to_have_attribute('href', ref['structure_file'])
+            if 'branches' in ref:
+                expect(chart.locator(f'[data-facet-record="{key}"]')).to_contain_text('초기 간격별 두 해')
+                for branch in ref['branches']:
+                    expect(chart).to_contain_text(f"{branch['gamma_J_m2']:.4f} J/m²")
+                    expect(chart).to_contain_text(f"{branch['gap_A']:.3f} Å")
+                    expect(chart.locator(f'a[href="{branch["structure_file"]}"]')).to_have_count(1)
+            else:
+                expect(chart.locator(f'[data-facet-record="{key}"] strong')).to_contain_text(f"{ref['gamma_J_m2']:.3f}")
+                expect(chart).to_contain_text(f"{ref['gap_A']:.3f} Å")
+                expect(chart.get_by_role('link')).to_have_attribute('href', ref['structure_file'])
         for layers_file in sorted((site/'02_interface_pes').glob('*.json')):
             key=layers_file.name.split('.')[0]
             layers=json.loads(layers_file.read_text())
