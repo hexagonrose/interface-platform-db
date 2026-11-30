@@ -119,6 +119,9 @@ def build(out):
     payload = json.dumps(db, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     (out / 'site-data.js').write_text('const SITE_DB=' + payload + ';\n')
 
+    for condition in ('100_0','100_45','111'):
+        bundle = ROOT / f'cu-ni-pes-{condition}.zip'
+        shutil.copyfile(bundle, out / bundle.name)
     for path in ROOT.glob('*.html'):
         if path.name == 'index.html':
             html = path.read_text()
