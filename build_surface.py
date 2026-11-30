@@ -97,6 +97,17 @@ def build(out):
         checkpoint_sha256=records[key]['provenance']['checkpoint_sha256'],
         layers=[dict(gap_A=l['gap'],dz_A=l['dz'],grid_size=len(l['gamma'])) for l in layers_by_id[key]])
         for key,file in pes_files.items()}
+    periodic_dir = ROOT / '03_periodic_interface'
+    periodic = json.loads((periodic_dir / 'references.json').read_text())
+    for key, ref in periodic.items():
+        parent = records[key]
+        require(parent['materials'] == ['Cu', 'Ni'] and ref['checkpoint_sha256'] == parent['provenance']['checkpoint_sha256'], 'invalid periodic reference')
+        structure = periodic_dir / (key.removeprefix('builder-').removesuffix('-c1') + '.extxyz')
+        require(ref['structure_file'] == str(structure.relative_to(ROOT)) and hashlib.sha256(structure.read_bytes()).hexdigest() == ref['structure_sha256'], 'periodic structure mismatch')
+        excess = ref['energy_eV'] - ref['n_Cu']*ref['bulk_Cu_eV_atom'] - ref['n_Ni']*ref['bulk_Ni_eV_atom']
+        require(ref['interfaces'] == 2 and ref['gap_A'] > 0 and abs(ref['gamma_J_m2'] - excess*16.02176634/(2*ref['area_A2'])) < 1e-7, 'periodic energy mismatch')
+    shutil.copytree(periodic_dir, out / periodic_dir.name, dirs_exist_ok=True)
+    db['periodic_interfaces'] = periodic
     db['records'] = list(records.values())
     write_json(out / 'catalog.json', db)
     db['records'] = [stubs.get(r['id'], r) for r in db['records']]

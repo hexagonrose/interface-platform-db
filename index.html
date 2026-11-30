@@ -533,6 +533,13 @@ function relaxedFacetChart(records){
  }).join('')+'</section>';
 }
 function facetChart(){
+ const refs=DB.periodic_interfaces;
+ if(pairOf(entry)==='Cu / Ni' && refs){
+  const rows=DB.records.filter(r=>refs[r.id]).sort((a,b)=>refs[a.id].gamma_J_m2-refs[b.id].gamma_J_m2);
+  const ref=refs[entry.id];
+  const detail=ref?`<p class="facet-group">완화 간격 ${num(ref.gap_A,3)} Å · ${ref.n_Cu+ref.n_Ni}원자 · <a href="${esc(ref.structure_file)}" download>주기 구조 다운로드</a></p>`:'';
+  return '<section class="facet-chart" aria-label="무진공 기준 계면에너지"><h2>무진공 기준 계면에너지 <small>SevenNet-Omni (MPA)</small></h2><p class="facet-group">기준 정렬 · 면내 격자 고정 · 법선 길이 및 원자 완화</p>'+rows.map(r=>facetRow(r,refs[r.id].gamma_J_m2,refs[rows[rows.length-1].id].gamma_J_m2)).join('')+detail+'</section>';
+ }
  if(pairOf(entry)==='Cu / Ni2Si')return relaxedFacetChart(filtered.filter(r=>pairOf(r)===pairOf(entry)));
  const rows=filtered.filter(r=>pairOf(r)===pairOf(entry)&&Number.isFinite(facetGammaMin[r.id])).sort((a,b)=>facetGammaMin[a.id]-facetGammaMin[b.id]);
  if(rows.length<2)return '';
@@ -545,7 +552,7 @@ function renderOverview(){
  const winner=pairMinima[entry.materials.join('/')];
  const mapButton=winner?.mapped?` <button data-pes-min title="이 물질쌍의 계산된 2D PES 전체에서 가장 낮은 계면에너지 위치로 이동">2D PES 최저점으로 이동</button>`:'';
  const curated=pairOf(entry)==='Cu / Ni2Si';
- const minimumButton=winner?`<div style="grid-column:1/-1"><button data-global-min title="이 물질쌍의 저장 구조와 계산점 중 절대 계면에너지 최저값">계산 최저 구조로 이동</button>${mapButton}</div>`:'';
+ const minimumButton=winner?`<div style="grid-column:1/-1"><button data-global-min title="${pairOf(entry)==='Cu / Ni'?'진공 슬랩 PES 최저점':'이 물질쌍의 저장 구조와 계산점 중 절대 계면에너지 최저값'}">${pairOf(entry)==='Cu / Ni'?'슬랩 PES 최저점으로 이동':'계산 최저 구조로 이동'}</button>${mapButton}</div>`:'';
 
  $('structure-panel').append($('visual-preview'));  // keep the shared viewer out of the innerHTML reset
  const b=entry,nano=nanoInt(b.id),strain=b.conditions.film_strain_percent;

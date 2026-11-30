@@ -71,6 +71,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
             expect(page.locator('#gb-map-value')).to_contain_text(f'{gamma:.3f} J/m²')
             page.locator('#gb-a').press('ArrowRight')
             expect(page.locator('#gb-map-value')).to_contain_text('Δγ')
+        periodic = json.loads((site/'catalog.json').read_text())['periodic_interfaces']
+        for key, ref in periodic.items():
+            page.goto(url+'#'+key+'?view=overview')
+            chart = page.get_by_role('region', name='무진공 기준 계면에너지')
+            expect(chart.locator(f'[data-facet-record="{key}"] strong')).to_contain_text(f"{ref['gamma_J_m2']:.3f}")
+            expect(chart).to_contain_text(f"{ref['gap_A']:.3f} Å")
+            expect(chart.get_by_role('link')).to_have_attribute('href', ref['structure_file'])
         for layers_file in sorted((site/'02_interface_pes').glob('*.json')):
             key=layers_file.name.split('.')[0]
             layers=json.loads(layers_file.read_text())
