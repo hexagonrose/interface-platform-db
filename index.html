@@ -874,24 +874,28 @@ function setView(name){
  $('surface-ranking').hidden=!split;
  $('slab-controls').hidden=name!=='slab'||!selectedFacet;
  if(selectedFacet){$('facet-picker').value=selectedFacet.facet;$('slab-description').textContent=entry?.structure_only?`${selectedFacet.atoms}원자 · ${Object.entries(selectedFacet.counts).map(([k,v])=>k+v).join(' ')} · 대칭 종단면 · 미완화 생성 구조`:`${selectedFacet.mean_gamma_J_m2!=null?'두 면 평균':'γ'} = ${num(selectedFacet.mean_gamma_J_m2??selectedFacet.gamma_J_m2)} J/m² · ${selectedFacet.atoms}원자 · 완화된 계산 원본${selectedFacet.termination_index!=null?' · 종단면 '+selectedFacet.termination_index:''}`;}
+ const downloadButton=$('structure');
+ delete downloadButton.dataset.archive;
+ let archiveLabel='';
  if(name==='slab'&&selectedFacet&&$('domain-panel').classList.contains('combined-view')){
   const desc=$('slab-description'),action=$('surface-source-action');
   desc.append(' · '+entry.provenance.model);
-  if(action?.firstElementChild&&(!action.dataset.facets||action.dataset.facets.split(' ').includes(selectedFacet.facet))){
-   const link=action.firstElementChild.cloneNode(true);
-   const file=action.dataset.phase&&DB.surface_reproduction?.[action.dataset.phase]?.[action.dataset.model]?.facet_files?.[selectedFacet.facet];
+  if(action){
+   const bundles=DB.surface_reproduction?.[action.dataset.phase];
+   const literature=!['omni','nano','mace'].includes(action.dataset.model);
+   const file=bundles?.[literature?'omni':action.dataset.model]?.facet_files?.[selectedFacet.facet];
    if(file){
-    link.href=file;
-    link.textContent=action.dataset.label+' · ('+selectedFacet.facet+') 계산 파일 다운로드';
+    downloadButton.dataset.archive=file;
+    archiveLabel=(literature?entry.provenance.model:action.dataset.label)+' · ('+selectedFacet.facet+') 계산 파일 다운로드';
    }
-   desc.append(document.createElement('br'),link);
+   if(literature&&action.firstElementChild)desc.append(document.createElement('br'),action.firstElementChild.cloneNode(true));
   }
  }
  const matches=name==='slab'&&selectedFacet?DB.records.filter(r=>r.kind==='interface'&&r.conditions.builder?.film_facet===selectedFacet.facet&&r.materials[1]===entry.materials[0]):[];
  $('slab-interfaces').hidden=!matches.length;
  $('slab-interfaces').innerHTML=matches.length?'계산된 Interface · 접합일 '+matches.map(r=>`<button data-record="${esc(r.id)}">${esc(r.face_pair)} · ${num(r.value)} J/m²</button>`).join(' '):'';
  const g=displayedGeometry(),wulff=entry?.kind==='surface'&&name!=='slab';
- $('structure').hidden=!g||name==='overview';$('structure').disabled=!g;$('structure').textContent=name==='matching'?'후보 구조 다운로드':name==='slab'?'surface 구조 다운로드':'구조 다운로드';
+ $('structure').hidden=!g||name==='overview';$('structure').disabled=!g;$('structure').textContent=name==='matching'?'후보 구조 다운로드':name==='slab'?(archiveLabel||'surface 구조 다운로드'):'구조 다운로드';
  const fractions=wulff&&wulffModel?comparisonMeshes()[wulffModel].area_fractions:null;
  $('legend').innerHTML=wulff?entry.surfaces.filter(r=>!fractions||r.facet in fractions).map(r=>`<span><i style="background:${faceColors[r.facet]||'#799585'}"></i>(${r.facet})${source?' '+num(source.gamma_J_m2[r.facet],wulffModel==='song'?2:3)+' J/m² ·':''}${fractions?' '+(fractions[r.facet]>0 && fractions[r.facet]<0.001?'&lt;0.1':num(100*fractions[r.facet],1))+'%':''}</span>`).join(''):[...new Set(g?.symbols||[])].map(symbol=>`<span><i class="${isDopant(symbol)?'solute-key':''}" style="background:${atomColors[symbol]||'#888'}"></i>${esc(symbol)}${isDopant(symbol)?' · solute':''}</span>`).join('');
  renderProvenance();
@@ -916,7 +920,10 @@ function download(name,text,type='application/json'){const u=URL.createObjectURL
 $('all-json').onclick=()=>{
  if(typeof SITE_DB==='undefined'){download('interface_database.json',JSON.stringify(DB,null,2));return}
  const link=document.createElement('a');link.href='catalog.json';link.download='interface_database.json';link.click()
-};$('record-json').onclick=()=>{if(currentView==='segregation'){download('cugphase-al-'+segregationVariant+'-'+segregationSite+'.json',JSON.stringify(segregationExport(),null,2));return}if(entry)download(entry.id+(currentView==='segregation'?'-al-'+segregationVariant+'-'+segregationSite:currentView==='matching'?'-'+matchingRow().id:currentView==='sliding'?'-rigid-slide':'')+'.json',JSON.stringify(currentView==='matching'?{...matchingRow(),limits:DB.matching.limits,method:DB.matching.method}:currentView==='sliding'?{...SLp(),slider:slideFraction,displacement_fraction:slideFraction-.5,displayed_geometry:displayedGeometry(),energy:slideEnergy(slideFraction)}:entry,null,2))};$('structure').onclick=()=>{const g=displayedGeometry();downloadGeometry(entry.id+(currentView==='segregation'?'-al-'+segregationVariant+'-'+segregationSite:currentView==='matching'?'-'+matchingRow().id:currentView==='sliding'?'-rigid-slide-'+slideFraction:currentView==='slab'?'-'+selectedFacet.facet:'')+'.extxyz',g)};
+};$('record-json').onclick=()=>{if(currentView==='segregation'){download('cugphase-al-'+segregationVariant+'-'+segregationSite+'.json',JSON.stringify(segregationExport(),null,2));return}if(entry)download(entry.id+(currentView==='segregation'?'-al-'+segregationVariant+'-'+segregationSite:currentView==='matching'?'-'+matchingRow().id:currentView==='sliding'?'-rigid-slide':'')+'.json',JSON.stringify(currentView==='matching'?{...matchingRow(),limits:DB.matching.limits,method:DB.matching.method}:currentView==='sliding'?{...SLp(),slider:slideFraction,displacement_fraction:slideFraction-.5,displayed_geometry:displayedGeometry(),energy:slideEnergy(slideFraction)}:entry,null,2))};$('structure').onclick=()=>{
+ const file=$('structure').dataset.archive;
+ if(file){const link=document.createElement('a');link.href=file;link.download='';link.click();return}
+ const g=displayedGeometry();downloadGeometry(entry.id+(currentView==='segregation'?'-al-'+segregationVariant+'-'+segregationSite:currentView==='matching'?'-'+matchingRow().id:currentView==='sliding'?'-rigid-slide-'+slideFraction:currentView==='slab'?'-'+selectedFacet.facet:'')+'.extxyz',g)};
 function downloadGeometry(filename,g){if(g)download(filename,`${g.symbols.length}\nLattice="${g.cell.flat().join(' ')}" Properties=species:S:1:pos:R:3 pbc="T T T"\n`+g.positions.map((p,i)=>g.symbols[i]+' '+p.join(' ')).join('\n')+'\n','text/plain')}
 
 $('csv').onclick=()=>{if(currentView==='segregation'){const d=DB.segregation,rows=[['variant','cu_layers','atoms','site','reference_site','energy_eV','reference_energy_eV','segregation_energy_eV','thickness_difference_eV','unit','property','model','modal','dft_validation','checkpoint_sha256']];for(const v of d.variants)for(const r of v.sites)rows.push([v.id,v.cu_layers,v.atoms,r.label,d.reference_site,r.energy_eV,v.sites.find(s=>s.label===d.reference_site).energy_eV,r.segregation_energy_eV,d.thickness_difference_eV[r.label],'eV','segregation_energy',d.model,d.modal,d.dft_validation,d.checkpoint_sha256]);download('cugphase_al_segregation.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv;charset=utf-8');return}const rows=[['record_id','material','property','facet','value','unit','quality','comparison_group']];for(const r of filtered.filter(r=>!r.structure_only)){if(r.surfaces)for(const s of r.surfaces)rows.push([r.id,r.materials.join('/'),r.property,s.facet,s.gamma_J_m2,r.unit,r.quality,r.comparison_group]);else rows.push([r.id,r.materials.join('/'),r.property,'',r.value,r.unit,r.quality,r.comparison_group]);if(r.paired_face)rows.push([r.id,r.materials.join('/'),'opposite_face_mean',r.paired_face.facet,r.paired_face.mean_gamma_J_m2,r.unit,r.quality,r.comparison_group])}download('database_selection.csv','\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
