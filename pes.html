@@ -8,6 +8,7 @@ html.summary .grid{align-items:start}
 html.summary section{min-width:0}
 .energy+.meta{margin:0 0 10px;color:inherit}.energy+.meta summary{font-size:12px}
 .gap-controls{max-width:25rem;margin:0 0 16px}.gap-controls label{justify-content:space-between}.gap-controls input{display:block;width:100%;height:32px;margin:0;touch-action:pan-y}.gap-options{display:flex;justify-content:space-between;gap:4px}.gap-options button{min-height:40px}
+#pes-method{display:flex;gap:3px;margin:10px 0}#pes-method button{font-size:13px}#gap-profile{padding:18px 8px;text-align:center}#gap-profile .plane{border-block:2px solid currentColor;padding:8px;background:color-mix(in srgb,currentColor 10%,transparent);letter-spacing:.08em}#gap-profile .distance{display:grid;align-items:center;font-variant-numeric:tabular-nums}#gap-profile small{display:block;margin:8px}#pes-method button:disabled{opacity:.5}.gap-track{position:relative;height:5px;background:color-mix(in srgb,currentColor 24%,transparent);border-radius:4px;margin:14px 5px 5px}.gap-track i{position:absolute;width:10px;height:10px;background:currentColor;border-radius:50%;top:50%;transform:translate(-50%,-50%)}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('interface-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{};if(window.parent!==window && new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embedded");if(document.documentElement.classList.contains("embedded")&&new URLSearchParams(location.search).has("summary"))document.documentElement.classList.add("summary");if(window.parent!==window && new URLSearchParams(location.search).has('embed')){
  try{
   const host=window.parent.document.documentElement;
@@ -148,6 +149,11 @@ if(uploadedPesFiles[id]){
 }
 if(!data){document.querySelector('main').textContent='등록된 미끄럼 지도가 없습니다.';throw new Error('Unknown PES record')}
 const layers=data.layers;
+let normalData=null,optimized=false;
+if(id==='builder-al111-zn001-c4'){
+ const response=await fetch('03_periodic_interface/al111-zn001-c4-normal.json');
+ if(response.ok)normalData=await response.json();
+}
 const baseLayer=layers?.find(l=>l.dz===0);
 if(layers){
  document.title=(data.face_pair||'Cu(100)/Ni(100)')+' · 계면 간격별 PES';
@@ -210,7 +216,7 @@ let n=grid?grid.length-1:20;
 const energyDigits=data.fixed_gap?6:3;
 for(const axis of ['u','v']){el(axis).max=n;el(axis).value=data.uploaded?baseLayer.minimum[axis==='u'?0:1]:n/2}
 const range=layers?layers.flatMap(x=>x.gamma.flat()):(grid?.flat()??[]);
-const min=range.length?Math.min(...range):0,max=data.scale_max??(range.length?Math.max(...range):1);
+let min=range.length?Math.min(...range):0,max=data.scale_max??(range.length?Math.max(...range):1);
 const palette=[[31,48,88],[40,102,143],[43,157,147],[175,206,118],[250,222,101]];
 const rgb=c=>'rgb('+c.join(',')+')';
 function color(z){const t=Math.max(0,Math.min(1,(z-min)/(max-min)))*(palette.length-1),k=Math.min(Math.floor(t),palette.length-2);return rgb(palette[k].map((v,i)=>Math.round(v+(palette[k+1][i]-v)*(t-k))))}
@@ -243,7 +249,7 @@ let azimuth=Math.PI/4,elevation=.55;
 let relief=true,points=[],paintOrder=[];
 function context(id){const canvas=el(id),w=canvas.clientWidth,h=canvas.clientHeight,r=devicePixelRatio||1;canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);const c=canvas.getContext('2d');c.scale(r,r);return {c,w,h}}
 function surface(i,j){
- if(orientation?.preview())return;
+ if(!optimized&&orientation?.preview())return;
  const {c,w,h}=context('pes');
  const co=Math.cos(azimuth),si=Math.sin(azimuth);
  function project(x,y,z){
@@ -284,6 +290,7 @@ function surface(i,j){
  c.fillStyle='#922c24';c.fillRect(lx-4,ly-13,41,18);c.fillStyle='white';c.textAlign='left';c.fillText('최저',lx,ly);
 }
 function structure(i,j){
+ if(optimized)return;
  if(orientation){orientation.structure(i,j);return}
  const {w,h}=context('atoms'),cell=data.cell;
  const u=layers?i:data.minimum_registry[0]+i-minCol;
@@ -299,7 +306,51 @@ function structure(i,j){
  paintAtoms(corners,coords,g,project,scale);drawAxes(rotatePoint,w,h);
 }
 const orientation=typeof createOrientation==='function'?createOrientation():null;
+// Both maps show their reference registry at the center of the displayed axes.
+let normalGrid,normalGaps,gapLow,gapHigh;
+if(normalData){
+ const centered=m=>Array.from({length:11},(_,j)=>Array.from({length:11},(_,i)=>m[(j+5)%10][(i+5)%10]));
+ normalGrid=centered(normalData.gamma_J_m2);normalGaps=centered(normalData.gap_A);
+ gapLow=Math.min(...normalGaps.flat());gapHigh=Math.max(...normalGaps.flat());
+ const title=document.querySelector('.grid section h2');
+ title.parentElement.insertAdjacentHTML('afterend','<div id="pes-method" role="group" aria-label="계면 간격 계산 방식"><button id="fixed-method" aria-pressed="true">고정 간격</button><button id="normal-method" aria-pressed="false">간격 최적화</button></div>');
+ el('atoms').before(Object.assign(document.createElement('div'),{id:'gap-profile',hidden:true}));
+ el('gap-profile').innerHTML='<div class="plane">Zn (001)</div><div class="distance"><strong id="optimized-gap"></strong></div><div class="plane">Al (111)</div><small>계면 간격 모식도 · 양쪽 계면의 평균</small>';
+ el('gap-profile').insertAdjacentHTML('beforeend','<div class="gap-track"><i id="gap-marker"></i></div><div class="legend"><span>'+gapLow.toFixed(3)+' Å</span><span>'+gapHigh.toFixed(3)+' Å</span></div>');
+ const meta=document.querySelector('.meta'),fixedMeta=meta.innerHTML;
+ function method(on){
+  if(on===optimized)return;
+  optimized=on;
+  grid=on?normalGrid:data.gamma;
+  const prev=n;n=grid.length-1;
+  for(const axis of ['u','v']){
+   const input=el(axis),index=Math.round(+input.value*n/prev);input.max=n;input.value=index;
+  }
+  const values=grid.flat();min=Math.min(...values);max=Math.max(...values);
+  const index=on?values.indexOf(min):n/2*(n+1)+n/2;
+  minRow=Math.floor(index/(n+1));minCol=index%(n+1);
+  el('low').textContent=min.toFixed(3)+' J/m²';el('high').textContent=max.toFixed(3)+' J/m²';
+  for(const key of ['twist-angle','tilt-angle','interface-gap'])el(key).closest('label').style.display=on?'none':'';
+  for(const node of [el('tilt-limit'),el('atoms'),el('atoms').nextElementSibling,el('elements'),el('download-reference'),el('atoms').parentElement.lastElementChild])node.style.display=on?'none':'';
+  el('gap-profile').hidden=!on;
+  if(on)meta.innerHTML='<summary>계산 기준</summary><p>SevenNet-Omni(MPA) · 무진공 주기 셀 888원자 · 11 × 11점. 각 점에서 면내 위치를 고정하고 원자의 높이와 셀 높이를 완화했습니다. γ는 두 계면의 평균입니다.</p><p>각 지도의 중앙은 해당 기준 구조의 면내 이동 0입니다. 고정 간격 지도는 진공 슬랩 436원자로 계산했습니다. 격자 사이에서는 가장 가까운 계산점을 표시합니다.</p>';
+  else meta.innerHTML=fixedMeta;
+  el('fixed-method').setAttribute('aria-pressed',String(!on));el('normal-method').setAttribute('aria-pressed',String(on));
+  title.textContent=on?'Al(111) / Zn(001) · 계면에너지 γ':data.face_pair+' · 상대에너지 Δγ';
+  draw();
+ }
+ el('fixed-method').onclick=()=>method(false);el('normal-method').onclick=()=>method(true);
+}
 function draw(){
+ if(optimized){
+  const i=+el('u').value,j=+el('v').value,gap=normalGaps[j][i];
+  el('ua').textContent=(10*i)+'%';el('vb').textContent=(10*j)+'%';
+  el('value').textContent=grid[j][i].toFixed(4);el('delta').textContent=(grid[j][i]-min).toFixed(4);
+  el('optimized-gap').textContent='↕ '+gap.toFixed(3)+' Å';
+  el('gap-marker').style.left=(100*(gap-gapLow)/(gapHigh-gapLow))+'%';
+  el('optimized-gap').parentElement.style.height=(gap*31)+'px';
+  surface(i,j);return
+ }
  const next=orientation?.gapLayer?.();
  if(next&&next.gamma.length!==n+1){
   const previous=n;n=next.gamma.length-1;
@@ -309,9 +360,10 @@ function draw(){
   }
  }
  if(data.uploaded&&next)document.querySelector('.meta p').textContent='SevenNet-Omni(MPA) · '+data.symbols.length+'원자 · '+(n+1)+' × '+(n+1)+' 강체 단일점 · 간격 '+next.gap.toFixed(3)+' Å';
- const i=+el('u').value,j=+el('v').value;el('ua').textContent=(100*i/n)+'%';el('vb').textContent=(100*j/n)+'%';if(orientation){orientation.update(i,j);if(orientation.preview()){const stored=data.geometry_only&&Number.isFinite(data.reference_gamma)&&i===minCol&&j===minRow&&orientation.atReference();
+ const i=+el('u').value,j=+el('v').value;el('ua').textContent=(100*i/n)+'%';el('vb').textContent=(100*j/n)+'%';if(orientation){orientation.update(i,j);if(normalData){el('normal-method').disabled=!orientation.atReference();el('normal-method').title=orientation.atReference()?'':'기준 간격 · Twist 0° · Tilt 0°에서 선택 가능'}if(orientation.preview()){const stored=data.geometry_only&&Number.isFinite(data.reference_gamma)&&i===minCol&&j===minRow&&orientation.atReference();
  el('value').textContent=stored?data.reference_gamma.toFixed(energyDigits):'—';el('delta').textContent='—';structure(i,j);return}}el('value').textContent=((data.gamma_min??0)+grid[j][i]).toFixed(energyDigits);el('delta').textContent=(grid[j][i]-(layer?grid[minRow][minCol]:min)).toFixed(energyDigits);surface(i,j);structure(i,j)}
 el('reference').onclick=()=>{
+ if(optimized){el('u').value=el('v').value=n/2;draw();return}
  el('u').value=layers?0:(minCol-data.minimum_registry[0]+n)%n;
  el('v').value=layers?0:(minRow-data.minimum_registry[1]+n)%n;
  draw()
@@ -321,7 +373,7 @@ if(!data.fixed_gap && document.documentElement.classList.contains('summary')){
  el('download-reference').onclick=()=>parent.postMessage({type:'pes-reference-download',record:id},'*')
 }
 function pick(e){
- if(orientation?.preview())return;
+ if(!optimized&&orientation?.preview())return;
  const box=el('pes').getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
  const [mx,my]=points[minRow][minCol];
  if(Math.hypot(mx-x,my-y)<=8){el('minimum').click();return}
