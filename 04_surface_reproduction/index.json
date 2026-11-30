@@ -1,0 +1,1105 @@
+{
+  "mp-124": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-124-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-124-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-124-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-134": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-134-omni.zip",
+      "facets": [
+        "100",
+        "110",
+        "111",
+        "210",
+        "211",
+        "221"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-134-nano.zip",
+      "facets": [
+        "100",
+        "110",
+        "111",
+        "210",
+        "211",
+        "221"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-134-mace.zip",
+      "facets": [
+        "100",
+        "110",
+        "111",
+        "210",
+        "211",
+        "221"
+      ]
+    }
+  },
+  "mp-81": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-81-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-81-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-81-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-122": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-122-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-122-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-122-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-87": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-87-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-87-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-87-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-45": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-45-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-45-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-45-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-94": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-94-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-94-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-94-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-54": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-54-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-54-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-54-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-90": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-90-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-90-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-90-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-30": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-30-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110",
+        "210",
+        "211",
+        "221"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-30-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110",
+        "210",
+        "211",
+        "221"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-30-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110",
+        "210",
+        "211",
+        "221"
+      ]
+    }
+  },
+  "mp-13": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-13-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-13-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-13-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-103": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-103-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-103-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-103-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-101": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-101-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-101-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-101-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-58": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-58-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-58-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-58-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-135": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-135-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-135-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-135-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-153": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-153-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-153-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-153-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-35": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-35-omni.zip",
+      "facets": [
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-129": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-129-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-129-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-129-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-127": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-127-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-127-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-127-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-75": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-75-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-75-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-75-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-23": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-23-omni.zip",
+      "facets": [
+        "100",
+        "110",
+        "111"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-23-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-23-mace.zip",
+      "facets": [
+        "100",
+        "110",
+        "111"
+      ]
+    }
+  },
+  "mp-49": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-49-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-49-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-49-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-20483": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-20483-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-20483-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-20483-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-2": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-2-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-2-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-2-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-126": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-126-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-126-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-126-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-70": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-70-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-70-mace.zip",
+      "facets": [
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-8": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-8-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-8-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-8-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-74": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-74-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-74-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-74-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-33": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-33-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-33-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-33-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-67": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-67-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-67-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-67-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-149": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-149-omni.zip",
+      "facets": [
+        "100",
+        "110",
+        "111"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-149-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-149-mace.zip",
+      "facets": [
+        "100",
+        "110",
+        "111"
+      ]
+    }
+  },
+  "mp-76": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-76-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-76-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-76-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-50": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-50-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-50-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-50-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-113": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-113-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-113-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-113-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-46": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-46-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-46-nano.zip",
+      "facets": [
+        "001"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-46-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-39": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-39-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-39-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-39-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-146": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-146-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-146-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-146-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-91": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-91-omni.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-91-nano.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-91-mace.zip",
+      "facets": [
+        "111",
+        "100",
+        "110"
+      ]
+    }
+  },
+  "mp-112": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-112-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-112-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-112-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  },
+  "mp-79": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-79-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101",
+        "102",
+        "111"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-79-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101",
+        "102",
+        "111"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-79-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101",
+        "102",
+        "111"
+      ]
+    }
+  },
+  "mp-131": {
+    "omni": {
+      "file": "04_surface_reproduction/mp-131-omni.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "nano": {
+      "file": "04_surface_reproduction/mp-131-nano.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    },
+    "mace": {
+      "file": "04_surface_reproduction/mp-131-mace.zip",
+      "facets": [
+        "001",
+        "100",
+        "110",
+        "101"
+      ]
+    }
+  }
+}

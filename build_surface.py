@@ -7,6 +7,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 
@@ -97,6 +98,27 @@ def build(out):
         checkpoint_sha256=records[key]['provenance']['checkpoint_sha256'],
         layers=[dict(gap_A=l['gap'],dz_A=l['dz'],grid_size=len(l['gamma'])) for l in layers_by_id[key]])
         for key,file in pes_files.items()}
+    bundle_dir = ROOT/'04_surface_reproduction'
+    bundles = json.loads((bundle_dir/'index.json').read_text())
+    db['surface_reproduction'] = {}
+    for key, stub in stubs.items():
+        phase = stub['material_id']
+        record = records[key]
+        for model, bundle in bundles.get(phase, {}).items():
+            path = bundle_dir/f'{phase}-{model}.zip'
+            require(str(path.relative_to(ROOT)) == bundle['file'], 'invalid surface archive path')
+            with ZipFile(path) as archive:
+                meta = json.loads(archive.read('conditions.json'))
+            require(meta['material_id']==phase and meta['model']==model and set(bundle['facets'])==set(meta['facets']), 'invalid surface archive identity')
+            info = {'omni':record['provenance'],'mace':record.get('mace_comparison'),'nano':record.get('nano_relaxed')}[model]
+            if not info or meta['checkpoint_sha256'] != info['checkpoint_sha256']:
+                continue
+            values = ({s['facet']:s['gamma_J_m2'] for s in record['surfaces']} if model=='omni' else
+                      db['model_comparison']['surfaces'].get(key,{}) if model=='nano' else
+                      {facet:s['gamma_J_m2'] for facet,s in info['facets'].items()})
+            if all(facet in values and abs(values[facet]-s['gamma_J_m2'])<1e-8 for facet,s in meta['facets'].items()):
+                db['surface_reproduction'].setdefault(phase,{})[model]=bundle
+    shutil.copytree(bundle_dir, out/bundle_dir.name, dirs_exist_ok=True)
     periodic_dir = ROOT / '03_periodic_interface'
     periodic = json.loads((periodic_dir / 'references.json').read_text())
     for key, ref in periodic.items():

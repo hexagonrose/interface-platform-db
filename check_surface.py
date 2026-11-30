@@ -39,6 +39,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
                 expect(reference).to_have_attribute('aria-pressed', 'true')
             if record['id'] == 'cu-surface-wulff':
                 scope = page.locator('#shape-controls select')
+                expect(page.locator('#value')).to_contain_text('1.3385')
+                expect(page.locator('#value')).to_contain_text('DFT · Tran')
+                expect(page.locator('#crystal-data h3').first).to_have_text('Tran DFT 원자료 · 전체 13면족')
+                expect(page.locator('#surface-source-action a')).to_have_attribute('href','https://crystalium.materialyze.ai/data/Cu')
                 scope.select_option('3')
                 shape = page.locator('#crystal-shape')
                 original = shape.inner_html()
@@ -46,6 +50,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
                 rotated = shape.inner_html()
                 assert rotated != original
                 page.locator('[data-series-model="omni"]').click()
+                expect(page.locator('#value')).to_contain_text('1.2848')
+                expect(page.locator('#surface-source-action a')).to_have_attribute('href','04_surface_reproduction/mp-30-omni.zip')
                 reference.click()
                 expect(scope).to_have_value('3')
                 assert shape.inner_html() == rotated

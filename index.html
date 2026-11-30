@@ -293,9 +293,12 @@ function renderCrystalium(symbol){
   }
   const energies=rows.flatMap(r=>Object.values(r.values).filter(Number.isFinite)),min=Math.min(0,...energies),span=Math.max(...energies,0)-min||1;
   const position=v=>100*(v-min)/span;
-  function ranking(){
+  function scopedRows(){
    const keys=scope==='all'?null:Object.keys(sets[scope].omni.area_fractions);
-   return rows.filter(r=>!keys||keys.includes(r.key)&&r.calc).map(r=>{
+   return rows.filter(r=>!keys||keys.includes(r.key)&&r.calc);
+  }
+  function ranking(){
+   return scopedRows().map(r=>{
     const series=Object.entries(r.values).filter(([,v])=>Number.isFinite(v));
     const marks=series.map(([k,v])=>{
      const dot=['tran','song','kabalan'].includes(k);
@@ -309,7 +312,7 @@ function renderCrystalium(symbol){
     return `<div class="energy-row"><span><i class="facet-key" style="background:${crystalFacetColor(r.facet)}"></i>${label}</span><span class="series-track">${marks}</span><strong>${numbers}${missing}</strong></div>`
    }).join('')
   }
-  $('crystal-data').innerHTML='<div class="crystal-grid"><div><h2>Wulff 형상</h2><div id="shape-controls"></div><svg id="crystal-shape" viewBox="-120 -120 240 240" aria-label="Crystalium Wulff 형상"></svg><p id="crystal-shape-note"></p><div class="legend" id="phase-areas"></div></div><div><h2>Surface energy 순위</h2><p>Tran DFT 기준 · J/m²'+(facets.some(s=>s.is_reconstructed)?' · * 재구성 표면':'')+'</p><div class="energy-chart" id="phase-ranking"></div></div></div><details><summary>결정면별 수치와 출처</summary>'+table(['결정면','γ (J/m²)','일함수 (eV)','면적 (%)','구조'],values)+'<p>면적 가중 표면에너지 '+num(phase.weighted_surface_energy)+' J/m² · 가중 일함수 '+num(phase.weighted_work_function,3)+' eV · Shape factor '+num(phase.shape_factor,3)+' · 이방성 '+num(phase.surface_anisotropy,3)+' · E above hull '+num(phase.e_above_hull,3)+' eV/atom</p>'+(boundaries.length?'<details><summary>Grain boundaries · '+boundaries.length+'</summary>'+table(['Σ','종류','회전축','입계면','각도 (°)','γ GB (J/m²)','분리 일 (J/m²)','구조'],boundaries)+'</details>':'')+'<p><a href="'+base+'">원소별 원자료 (JSON)</a> · <a href="https://crystalium.materialyze.ai/">Crystalium</a></p><small>표면에너지 · <a href="https://doi.org/10.1038/sdata.2016.80">Tran et al. (2016)</a> · <a href="https://doi.org/10.5061/dryad.f2n6f">Dryad</a>　일함수 · <a href="https://doi.org/10.1016/j.susc.2019.05.002">Tran et al. (2019)</a>　결정립계 · <a href="https://arxiv.org/abs/1907.08905">Zheng et al.</a></small></details>';
+  $('crystal-data').innerHTML='<div class="crystal-grid"><div><h2>Wulff 형상</h2><div id="shape-controls"></div><svg id="crystal-shape" viewBox="-120 -120 240 240" aria-label="Crystalium Wulff 형상"></svg><p id="crystal-shape-note"></p><div class="legend" id="phase-areas"></div></div><div><h2>Surface energy 순위</h2><p>Tran DFT 기준 · J/m²'+(facets.some(s=>s.is_reconstructed)?' · * 재구성 표면':'')+'</p><div class="energy-chart" id="phase-ranking"></div></div></div><details><summary>결정면별 수치와 출처</summary><p id="surface-source-action"></p><h3>Tran DFT 원자료 · 전체 '+new Set(facets.map(s=>s.miller_index)).size+'면족</h3>'+table(['결정면','γ (J/m²)','일함수 (eV)','면적 (%)','구조'],values)+'<p>면적 가중 표면에너지 '+num(phase.weighted_surface_energy)+' J/m² · 가중 일함수 '+num(phase.weighted_work_function,3)+' eV · Shape factor '+num(phase.shape_factor,3)+' · 이방성 '+num(phase.surface_anisotropy,3)+' · E above hull '+num(phase.e_above_hull,3)+' eV/atom</p>'+(boundaries.length?'<details><summary>Grain boundaries · '+boundaries.length+'</summary>'+table(['Σ','종류','회전축','입계면','각도 (°)','γ GB (J/m²)','분리 일 (J/m²)','구조'],boundaries)+'</details>':'')+'<p><a href="'+base+'">원소별 원자료 (JSON)</a> · <a href="https://crystalium.materialyze.ai/">Crystalium</a></p><small>표면에너지 · <a href="https://doi.org/10.1038/sdata.2016.80">Tran et al. (2016)</a> · <a href="https://doi.org/10.5061/dryad.f2n6f">Dryad</a>　일함수 · <a href="https://doi.org/10.1016/j.susc.2019.05.002">Tran et al. (2019)</a>　결정립계 · <a href="https://arxiv.org/abs/1907.08905">Zheng et al.</a></small></details>';
   for(const [k,f] of failures){
    const panel=document.createElement('section');
    panel.dataset.failureEvidence=k;
@@ -367,6 +370,30 @@ function renderCrystalium(symbol){
    $('crystal-shape-note').textContent=faces.length?models[model]+' · '+(full?'전체':Object.keys(mesh.area_fractions).length)+'면족 · 드래그로 회전':'이 결정상의 공식 Wulff 좌표 미확인';
    const areas=full?phase.facets.map(s=>[s.miller_index,s.area_fraction]):Object.entries(mesh.area_fractions).map(([k,v])=>['('+k+')',v]);
    $('phase-areas').innerHTML=areas.filter(([,v])=>v>0).map(([k,v])=>`<span><i style="background:${crystalFacetColor(k)}"></i>${esc(k)} ${num(100*v,1)}%</span>`).join('');
+   const activeKeys=full?null:new Set(Object.keys(mesh?.area_fractions||{}));
+   const candidates=scopedRows().filter(r=>Number.isFinite(r.values[model])&&(!activeKeys||activeKeys.has(r.key)&&r.calc));
+   const lowest=candidates.reduce((best,r)=>!best||r.values[model]<best.values[model]?r:best,null);
+   if(own&&lowest){
+    $('value').innerHTML=num(lowest.values[model],4)+' <small>J/m² · '+esc(models[model])+' · '+esc(lowest.label)+'</small>';
+    $('surface-summary').textContent='선택 범위 최저 surface energy · '+(full?'전체 '+new Set(facets.map(s=>s.miller_index)).size:'비교 '+activeKeys.size)+'면족';
+   }
+   const action=$('surface-source-action');
+   const bundle=DB.surface_reproduction?.[phase.material_id]?.[model];
+   const citation=other.find(ref=>ref.source.split(' ')[0].toLowerCase()===model);
+   action.replaceChildren();
+   if(bundle||model==='tran'||citation){
+    const link=document.createElement('a');
+    if(bundle){
+     link.href=bundle.file;link.download='';
+     link.textContent=models[model]+' · 계산 코드와 벌크·슬랩 구조 ZIP ('+bundle.facets.length+'면족)';
+    }else{
+     link.href=model==='tran'?base:(citation.url||'https://doi.org/'+citation.doi);
+     link.textContent=models[model]+' · '+(model==='tran'?'원소별 원자료 (JSON)':citation.locator||'논문 원자료');
+    }
+    action.append(link);
+   }
+   action.hidden=!action.childElementCount;
+   action.dataset.facets=bundle?bundle.facets.join(' '):'';
    $('phase-ranking').innerHTML=ranking();
    for(const item of $('phase-ranking').querySelectorAll('[data-series]'))item.classList.toggle('active',item.dataset.series===model);
    drawShape()
@@ -430,7 +457,7 @@ function select(id){
  const pending=category==='surface'&&!entry;
  $('domain-panel').classList.toggle('surface-pending',pending);
  const symbol=[...selectedElements][0];
- renderCrystalium(symbol);
+ if(pending)renderCrystalium(symbol);
  $('surface-prompt').hidden=!pending||!!CRYSTALIUM[symbol];
  if(pending){
   const symbol=[...selectedElements][0];
@@ -449,6 +476,7 @@ function select(id){
  if(entry.surfaces){$('facet-picker').replaceChildren(...entry.surfaces.map(row=>new Option('('+row.facet+')',row.facet)));if(entry.paired_face)$('facet-picker').add(new Option('(111) · 양면 평균','111'));$('surface-summary').innerHTML=entry.structure_only?`생성한 대칭 slab ${entry.surfaces.length}개 (미완화) · surface energy와 Wulff는 화학퍼텐셜 기준 정의 후 추가 예정`:`계산된 ${entry.surfaces.length}개 면·선택 종단면 중 최저 <strong>(${selectedFacet.facet})</strong>`;}
  try{history.replaceState(null,'','#'+entry.id+(category==='surface'&&elementsOf(entry).size>1?'?element='+[...selectedElements][0]:''))}catch{}$('title').textContent=entry.conditions.registry_scan?entry.face_pair:entry.title;$('model').textContent=`${entry.provenance.model} / ${entry.provenance.modal.toUpperCase()} · ${entry.date||'계산일 미확인'}`;
  $('value').innerHTML=entry.structure_only?`— <small>surface energy 정의 검토 중</small>`:entry.kind==='surface'?`${num(selectedFacet.gamma_J_m2)} <small>J/m² · ${entry.property==='mean_surface_energy'?'최저 양면 평균 γ̄':'최저 surface energy'}</small>`:`${num(entry.value)} <small>${esc(entry.unit)} · ${esc(entry.property_label)}</small>`;$('validation').textContent=entry.quality_label+(entry.conditions?.dft_validation==='not_verified'?' · DFT 미검증':'');
+ renderCrystalium(symbol);
  $('legend').innerHTML=entry.kind==='surface'?entry.surfaces.map(s=>`<span><i style="background:${faceColors[s.facet]||'#799585'}"></i>(${s.facet})</span>`).join(''):[...new Set(entry.geometry?.symbols||[])].map(symbol=>`<span><i class="${entry.kind==='solute'&&symbol===soluteOf(entry)?'solute-key':''}" style="background:${atomColors[symbol]||'#888'}"></i>${esc(symbol)}${entry.kind==='solute'&&symbol===soluteOf(entry)?' · solute':''}</span>`).join('');
  $('metrics').dataset.resultKind=entry.kind;
  const related=DB.records.filter(r=>r.comparison_group===entry.comparison_group&&r.property===entry.property);
@@ -845,6 +873,13 @@ function setView(name){
  $('surface-ranking').hidden=!split;
  $('slab-controls').hidden=name!=='slab'||!selectedFacet;
  if(selectedFacet){$('facet-picker').value=selectedFacet.facet;$('slab-description').textContent=entry?.structure_only?`${selectedFacet.atoms}원자 · ${Object.entries(selectedFacet.counts).map(([k,v])=>k+v).join(' ')} · 대칭 종단면 · 미완화 생성 구조`:`${selectedFacet.mean_gamma_J_m2!=null?'두 면 평균':'γ'} = ${num(selectedFacet.mean_gamma_J_m2??selectedFacet.gamma_J_m2)} J/m² · ${selectedFacet.atoms}원자 · 완화된 계산 원본${selectedFacet.termination_index!=null?' · 종단면 '+selectedFacet.termination_index:''}`;}
+ if(name==='slab'&&selectedFacet&&$('domain-panel').classList.contains('combined-view')){
+  const desc=$('slab-description'),action=$('surface-source-action');
+  desc.append(' · '+entry.provenance.model);
+  if(action?.firstElementChild&&(!action.dataset.facets||action.dataset.facets.split(' ').includes(selectedFacet.facet))){
+   desc.append(document.createElement('br'),action.firstElementChild.cloneNode(true));
+  }
+ }
  const matches=name==='slab'&&selectedFacet?DB.records.filter(r=>r.kind==='interface'&&r.conditions.builder?.film_facet===selectedFacet.facet&&r.materials[1]===entry.materials[0]):[];
  $('slab-interfaces').hidden=!matches.length;
  $('slab-interfaces').innerHTML=matches.length?'계산된 Interface · 접합일 '+matches.map(r=>`<button data-record="${esc(r.id)}">${esc(r.face_pair)} · ${num(r.value)} J/m²</button>`).join(' '):'';
