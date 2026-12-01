@@ -91,10 +91,24 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
                 expect(chart.locator(f'[data-facet-record="{key}"] strong')).to_contain_text(f"{ref['gamma_J_m2']:.3f}")
                 expect(chart).to_contain_text(f"{ref['gap_A']:.3f} Å")
                 expect(chart.get_by_role('link')).to_have_attribute('href', ref['structure_file'])
+        for record in records:
+            if record['kind']!='interface':
+                continue
+            page.goto(url+'#'+record['id']+'?view=overview')
+            frame=page.frame_locator('#overview-pes')
+            expect(frame.locator('#atoms')).to_be_visible()
+            expect(frame.locator('.energy dt')).to_contain_text(['계면에너지','상대에너지','계면 간격'])
+            expect(frame.locator('#normal-method,#fixed-method')).to_have_count(0)
+            expect(frame.locator('#ua')).not_to_be_empty()
+            if record['id']=='builder-al111-zn001-c4':
+                expect(frame.locator('#gap-reading')).to_have_text('2.277')
+                frame.locator('#u').press('ArrowRight')
+                expect(frame.locator('#gap-reading')).to_have_text('2.225')
         for layers_file in sorted((site/'02_interface_pes').glob('*.json')):
             key=layers_file.name.split('.')[0]
             layers=json.loads(layers_file.read_text())
             page.goto(url+'pes.html?record='+key)
+            page.locator('.meta summary').click()
             for layer in layers:
                 gap=f"{layer['gap']:.3f} Å"
                 page.get_by_role('button',name=gap,exact=True).click()
