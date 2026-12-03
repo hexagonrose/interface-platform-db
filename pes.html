@@ -8,6 +8,7 @@ html.summary .grid{align-items:start}
 html.summary section{min-width:0}
 .energy+.meta{margin:0 0 10px;color:inherit}.energy+.meta summary{font-size:12px}
 .gap-controls{max-width:25rem;margin:0 0 16px}.gap-controls label{justify-content:space-between}.gap-controls input{display:block;width:100%;height:32px;margin:0;touch-action:pan-y}.gap-options{display:flex;justify-content:space-between;gap:4px}.gap-options button{min-height:40px}
+.angle-track{position:relative;flex:1;min-width:30px;display:flex}.angle-track input{width:100%;margin:0}.angle-ticks{position:absolute;left:8px;right:8px;top:100%;height:6px;pointer-events:none;color:#475569}html[data-theme=dark] .angle-ticks{color:#fafafa}.angle-ticks i{position:absolute;width:2px;height:5px;background:currentColor;transform:translateX(-50%);border-radius:1px}
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem('interface-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{};if(window.parent!==window && new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embedded");if(document.documentElement.classList.contains("embedded")&&new URLSearchParams(location.search).has("summary"))document.documentElement.classList.add("summary");if(window.parent!==window && new URLSearchParams(location.search).has('embed')){
  try{
   const host=window.parent.document.documentElement;
@@ -117,9 +118,12 @@ function createOrientation(){
    el('gap-reading').textContent=gap>0?gap.toFixed(3):'—';
   }
   limits(i,j);
+  const mapped=!data.geometry_only;
+  markCalculatedAngles(twist,mapped&&+tilt.value===0?[0]:[]);
+  markCalculatedAngles(tilt,mapped&&+twist.value===0?[0]:[]);
   const pending=preview();
   for(const [input,value] of [[twist,fmt(+twist.value)],[tilt,fmt(+tilt.value)]]){
-   input.nextElementSibling.textContent=value;input.setAttribute('aria-valuetext',value);
+   input.closest('label').querySelector('output').textContent=value;input.setAttribute('aria-valuetext',value);
   }
   const atStored=data.geometry_only&&Number.isFinite(data.reference_gamma)&&i===minCol&&j===minRow&&atReference();
   message.textContent=atStored?'완화 구조 γ = '+data.reference_gamma.toFixed(4)+' J/m² · 2D PES 미계산':pending?'이 조건의 PES 미계산':'';
@@ -312,6 +316,24 @@ function structure(i,j){
  paintAtoms(corners,coords,g,project,scale);drawAxes(rotatePoint,w,h);
 }
 const orientation=typeof createOrientation==='function'?createOrientation():null;
+function markCalculatedAngles(input,angles){
+ let track=input.parentElement;
+ if(!track.classList.contains('angle-track')){
+  track=document.createElement('span');track.className='angle-track';
+  input.before(track);track.append(input);
+  const ticks=document.createElement('span');ticks.className='angle-ticks';ticks.setAttribute('aria-hidden','true');track.append(ticks)
+ }
+ const lo=Number(input.min),hi=Number(input.max),shown=angles.filter(v=>v>=lo&&v<=hi);
+ const ticks=track.lastElementChild,key=[lo,hi,...shown].join('/');
+ if(ticks.dataset.key===key)return;
+ ticks.dataset.key=key;
+ ticks.replaceChildren(...shown.map(v=>{
+  const tick=document.createElement('i');tick.dataset.angle=v;
+  tick.style.left=(hi===lo?50:100*(v-lo)/(hi-lo))+'%';return tick
+ }));
+ const description=shown.length?'PES 계산 각도 '+shown.map(v=>v+'°').join(', '):'현재 조건의 계산 각도 없음';
+ input.title=description;input.setAttribute('aria-description',description)
+}
 function showCellDetails(){
  const details=document.querySelector('.meta');
  if(details.dataset.cellKey===id)return;
