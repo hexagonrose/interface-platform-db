@@ -170,5 +170,43 @@
     "structure_file": "03_periodic_interface/al210-zn001-c1_t6_1.311.extxyz",
     "structure_sha256": "6635ed9e8cfc4056b41ce13426470015ebbe29cb88ffaa0f8a56d0dcfda59638",
     "initial_gap_A": 1.311
+  },
+  "builder-cu110-ni2si100-c1": {
+    "model": "SevenNet-Omni(MPA)",
+    "method": "periodic_normal_relax",
+    "interfaces": 2,
+    "unit": "J/m²",
+    "gamma_J_m2": 0.9983921645561673,
+    "gap_A": 1.7363419251801901,
+    "energy_eV": -2564.4999074531333,
+    "area_A2": 74.22169630458,
+    "n_Cu": 192,
+    "n_film_atoms": 288,
+    "bulk_Cu_eV_atom": -4.096545518741028,
+    "bulk_film_eV_atom": -6.2056020100911455,
+    "thickness_delta_J_m2": 0.004008073497816067,
+    "thickness_delta_A": 0.0010149483624535272,
+    "structure_file": "03_periodic_interface/cu110-ni2si100-c1_t2_1.734.extxyz",
+    "structure_sha256": "d89bf4a5fd9db919bcc1c983f7c16ecc49d928a8b9bf6579e2354376b98784bb",
+    "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64"
+  },
+  "builder-cu111-ni2si011-c1": {
+    "model": "SevenNet-Omni(MPA)",
+    "method": "periodic_normal_relax",
+    "interfaces": 2,
+    "unit": "J/m²",
+    "gamma_J_m2": 0.7116170127035427,
+    "gap_A": 1.403704912116096,
+    "energy_eV": -5620.367655709052,
+    "area_A2": 136.35396284252758,
+    "n_Cu": 576,
+    "n_film_atoms": 528,
+    "bulk_Cu_eV_atom": -4.096545518741028,
+    "bulk_film_eV_atom": -6.198617299397786,
+    "thickness_delta_J_m2": 0.003779495442849612,
+    "thickness_delta_A": 0.008378998714243524,
+    "structure_file": "03_periodic_interface/cu111-ni2si011-c1_t2_1.425.extxyz",
+    "structure_sha256": "920d7bc13bed058e55e9d1c6ccf1682b2f093a69dd5647ed1298d5d39493ed35",
+    "checkpoint_sha256": "ca81bd3aac9fc2696c93dd386615f5a0fe41b92ab9ed7f69fa9526baaa9bab64"
   }
 }
