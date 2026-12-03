@@ -95,7 +95,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
             if record['kind']!='interface':
                 continue
             page.goto(url+'#'+record['id']+'?view=overview')
+            expect(page.locator('#condition-choice')).to_have_value(record['id'])
             frame=page.frame_locator('#overview-pes')
+            expect(frame.locator('#minimum')).to_have_text('이 지도의 최저점')
             expect(frame.locator('#atoms')).to_be_visible()
             expect(frame.locator('.energy dt')).to_contain_text(['계면에너지','상대에너지','계면 간격'])
             expect(frame.locator('#normal-method,#fixed-method')).to_have_count(0)
@@ -104,6 +106,16 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
                 expect(frame.locator('#gap-reading')).to_have_text('2.277')
                 frame.locator('#u').press('ArrowRight')
                 expect(frame.locator('#gap-reading')).to_have_text('2.225')
+        page.goto(url+'#builder-cu100-ni2si001-c1?view=overview')
+        page.locator('#condition-choice').select_option('builder-cu100-ni2si001-c1@45')
+        expect(page.frame_locator('#overview-pes').locator('#twist-angle')).to_have_value('45')
+        page.locator('#condition-choice').select_option('builder-cu100-ni2si001-c1')
+        expect(page.frame_locator('#overview-pes').locator('#twist-angle')).to_have_value('0')
+        page.goto(url+'periodic_pes.html')
+        page.locator('#orientation').select_option('1')
+        page.locator('#group-min').click()
+        expect(page.locator('#orientation')).to_have_value('0')
+        expect(page.locator('#minimum')).to_contain_text('0.0700')
         for layers_file in sorted((site/'02_interface_pes').glob('*.json')):
             key=layers_file.name.split('.')[0]
             layers=json.loads(layers_file.read_text())

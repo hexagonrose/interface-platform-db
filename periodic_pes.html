@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cu/Ni 무진공 법선 완화 PES</title><style>
-:root{color-scheme:light dark}body{margin:0;color:var(--ink);background:var(--bg);font:14px system-ui,sans-serif}header{display:flex;align-items:center;gap:8px;padding:4px 6px;min-height:38px}select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px}output{margin-left:auto;font-variant-numeric:tabular-nums}
-</style><header><label for="orientation">결정면 · twist</label><select id="orientation"><option value="0">(100) 0°</option><option value="1">(100) +45°</option><option value="2">(111) 0°</option></select><output id="minimum"></output></header><a id="reproduce" style="display:inline-block;margin:0 6px 6px;color:inherit" download>선택한 PES · 계산 코드와 입력 구조 (ZIP)</a><div style="height:calc(100vh - 78px); width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+:root{color-scheme:light dark}body{margin:0;color:var(--ink);background:var(--bg);font:14px system-ui,sans-serif}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 6px;min-height:38px}select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px}output{margin-left:auto;font-variant-numeric:tabular-nums}
+</style><header><label for="orientation">결정면 · twist</label><select id="orientation"><option value="0">(100) 0°</option><option value="1">(100) +45°</option><option value="2">(111) 0°</option></select><button type="button" id="group-min">동일 계산 방식 내 최저점</button><output id="minimum"></output></header><a id="reproduce" style="display:inline-block;margin:0 6px 6px;color:inherit" download>선택한 PES · 계산 코드와 입력 구조 (ZIP)</a><div style="height:calc(100vh - 78px); width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
         <script>/**
 * plotly.js v4.1.1
 * Copyright 2012-2026, Plotly, Inc.
@@ -3626,10 +3626,24 @@ return Plotly;
 const chart=document.getElementById('map'), picker=document.getElementById('orientation');
 function choose(){
  const index=Number(picker.value);
+ Plotly.relayout(chart,{'scene.annotations':[]});
  document.getElementById('reproduce').href='cu-ni-pes-'+['100_0','100_45','111'][index]+'.zip';
  Plotly.restyle(chart,{visible:chart.data.map((_,i)=>i===index)});
- document.getElementById('minimum').textContent='격자 최저 '+Math.min(...chart.data[index].z.flat()).toFixed(4)+' J/m²';
+ document.getElementById('minimum').textContent='격자 최저 '+sampleMin(chart.data[index]).z.toFixed(4)+' J/m²';
 }
+function sampleMin(trace){
+ const n=trace.z.length-1;
+ let best={i:0,j:0,z:trace.z[0][0]};
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(trace.z[j][i]<best.z)best={i,j,z:trace.z[j][i]};
+ return best
+}
+document.getElementById('group-min').onclick=()=>{
+ const minima=chart.data.map(sampleMin);
+ const k=minima.reduce((a,x,i)=>x.z<minima[a].z?i:a,0);
+ picker.value=String(k);choose();
+ const {i,j,z}=minima[k],t=chart.data[k];
+ Plotly.relayout(chart,{'scene.annotations':[{x:t.x[j][i],y:t.y[j][i],z,text:'최저점',showarrow:true}]})
+};
 picker.value=location.hash==='#111'?'2':'0';picker.onchange=choose;choose();
 function theme(){
  let dark=matchMedia('(prefers-color-scheme:dark)').matches;
