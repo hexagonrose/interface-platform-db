@@ -578,8 +578,7 @@ function renderOverview(){
  const periodicOnly=pairOf(b)==='Cu / Ni2Si'&&b.conditions.builder;
  const viewer=`<iframe id="overview-pes" title="${esc(b.face_pair||pairLabel(b))} 미끄럼 에너지 지도와 원자 구조" src="${b.id==='builder-cu100-ni100-c1'&&!uploadedPesRecords[b.id]?'gap-pes.html':'pes.html'}?embed=1&amp;summary=1&amp;record=${encodeURIComponent(b.id)}&amp;at=reference${periodicOnly?'&amp;periodic=1':''}&amp;v=periodic-cusi-1203"></iframe>`;
  const periodicLink=pairOf(b)==='Cu / Ni'?'<a href="periodic_pes.html" style="grid-column:1/-1">무진공 PES 3개 비교 ↗</a>':'';
- const pathLink=hasSliding()?'<button data-go="sliding">1차원 경로 · 재생</button>':'';
- $('overview-panel').innerHTML=viewer+periodicLink+facetChart()+pathLink+
+ $('overview-panel').innerHTML=viewer+periodicLink+facetChart()+
   (b.id==='builder-al111-zn001-c4'?'<iframe id="lattice-match" title="Al(111) / Zn(001) 격자 정합" src="lattice-match.html?embed=1"></iframe>':'');
 }
 $('overview-panel').onclick=e=>{
@@ -824,7 +823,6 @@ function setView(name){
   const ref=DB.periodic_interfaces?.[entry.id];
   if(cond.comparison_scope)$('reference-details').append(' · '+cond.comparison_scope);
   if(Number.isFinite(ref?.thickness_delta_J_m2))$('reference-details').append(' · 무진공 기준 구조 두께 변화 Δγ '+num(ref.thickness_delta_J_m2,5)+' J/m²');
-  if(hasSliding()){const path=document.createElement('button');path.textContent='1차원 경로 · 재생';path.onclick=()=>setView('sliding');$('reference-details').append(' ',path)}
   dataDrawer.insertBefore($('interface-set-control'),matchDrawer);dataDrawer.insertBefore($('metrics'),matchDrawer);
   $('interface-set-control').hidden=false;
   if(showData)dataDrawer.open=true;
