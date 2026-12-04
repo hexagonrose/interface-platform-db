@@ -561,7 +561,7 @@ function facetChart(){
   const details=v=>`완화 간격 ${num(v.gap_A,3)} Å · ${v.n_Al+v.n_Zn||v.n_Cu+(v.n_Ni??v.n_film_atoms)}원자 · <a href="${esc(v.structure_file)}" download>주기 구조 다운로드</a>`;
   const detail=ref?.branches?ref.branches.map(v=>`<p class="facet-group">초기 ${num(v.initial_gap_A,3)} Å → ${num(v.gamma_J_m2,4)} J/m² · ${details(v)}</p>`).join(''):ref?`<p class="facet-group">${details(ref)}</p>`:'';
   const branches=rows.filter(r=>refs[r.id].branches).map(r=>`<button data-facet-record="${esc(r.id)}" aria-pressed="${r.id===entry.id}"><span>${esc(r.face_pair)}</span><strong>초기 간격별 두 해</strong></button>`).join('');
-  const slabs=pairOf(entry)==='Cu / Ni2Si'?DB.records.filter(r=>pairOf(r)===pairOf(entry)&&r.conditions.builder&&r.property==='work_of_adhesion'):[];
+  const slabs=DB.records.filter(r=>pairOf(r)===pairOf(entry)&&r.conditions.builder&&r.property==='work_of_adhesion');
   const adhesion=slabs.length?`<details class="facet-chart"><summary>진공 슬랩 접합일 W<sub>ad</sub> · J/m²</summary>${slabs.map(r=>facetRow(r,r.value,Math.max(...slabs.map(x=>x.value)))).join('')}</details>`:'';
   return '<section class="facet-chart" aria-label="무진공 기준 계면에너지"><h2>무진공 기준 계면에너지 <small>SevenNet-Omni (MPA)</small></h2><p class="facet-group">기준 정렬 · 면내 격자 고정 · 법선 길이 및 원자 완화</p>'+ranked.map(r=>facetRow(r,refs[r.id].gamma_J_m2,refs[ranked[ranked.length-1].id].gamma_J_m2)).join('')+branches+detail+'</section>'+adhesion;
  }
@@ -576,7 +576,7 @@ function renderOverview(){
  $('structure-panel').append($('visual-preview'));  // keep the shared viewer out of the innerHTML reset
  const b=entry;
  const periodicOnly=pairOf(b)==='Cu / Ni2Si'&&b.conditions.builder;
- const viewer=`<iframe id="overview-pes" title="${esc(b.face_pair||pairLabel(b))} 미끄럼 에너지 지도와 원자 구조" src="${b.id==='builder-cu100-ni100-c1'&&!uploadedPesRecords[b.id]?'gap-pes.html':'pes.html'}?embed=1&amp;summary=1&amp;record=${encodeURIComponent(b.id)}&amp;at=reference${periodicOnly?'&amp;periodic=1':''}&amp;v=periodic-cusi-1203"></iframe>`;
+ const viewer=`<iframe id="overview-pes" title="${esc(b.face_pair||pairLabel(b))} 미끄럼 에너지 지도와 원자 구조" src="${b.id==='builder-cu100-ni100-c1'&&!uploadedPesRecords[b.id]?'gap-pes.html':'pes.html'}?embed=1&amp;summary=1&amp;record=${encodeURIComponent(b.id)}&amp;at=reference${periodicOnly?'&amp;periodic=1':''}&amp;v=periodic-1204"></iframe>`;
  const periodicLink=pairOf(b)==='Cu / Ni'?'<a href="periodic_pes.html" style="grid-column:1/-1">무진공 PES 3개 비교 ↗</a>':'';
  $('overview-panel').innerHTML=viewer+periodicLink+facetChart()+
   (b.id==='builder-al111-zn001-c4'?'<iframe id="lattice-match" title="Al(111) / Zn(001) 격자 정합" src="lattice-match.html?embed=1"></iframe>':'');

@@ -106,6 +106,18 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
                 expect(frame.locator('#gap-reading')).to_have_text('2.277')
                 frame.locator('#u').press('ArrowRight')
                 expect(frame.locator('#gap-reading')).to_have_text('2.225')
+        for slug in ('al100-zn100-c1','al210-zn001-c1','cu110-ni110-c1','cu110-ni100-c1'):
+            grid=json.loads((site/'03_periodic_interface'/f'{slug}-normal.json').read_text())
+            page.goto(url+'#builder-'+slug+'?view=overview')
+            frame=page.frame_locator('#overview-pes')
+            expect(frame.get_by_role('heading',name='무진공 계면 PES')).to_be_visible()
+            for i in (0,1):
+                expect(frame.locator('#value')).to_have_text(f"{grid['gamma_J_m2'][0][i]:.4f}")
+                expect(frame.locator('#gap-reading')).to_have_text(f"{grid['gap_A'][0][i]:.3f}")
+                if i==0:
+                    frame.locator('#u').press('ArrowRight')
+            frame.locator('#minimum').click()
+            expect(frame.locator('#delta')).to_have_text('0.0000')
         for record,expected in [('builder-cu110-ni2si100-c1','0.9984'),('builder-cu111-ni2si011-c1','0.7116')]:
             page.goto(url+'#'+record+'?view=overview')
             chart=page.get_by_role('region', name='무진공 기준 계면에너지')
