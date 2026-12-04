@@ -73,11 +73,20 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
         for model in ('omni', 'nano', 'mace'):
             page.goto(url + '#grain-boundary?type=twist&model=' + model)
             expect(page.locator('#gb-map-title')).to_have_text('미끄럼 PES')
-            expect(page.locator('#gb-pes-method')).to_have_text('Σ5 Twist · 강체 이동')
+            expect(page.locator('#gb-pes-method')).to_have_text('Cu(100) / Cu(100) · Σ5 Twist · 강체 이동')
             gamma = json.loads((site/'catalog.json').read_text())['grain_boundary_models'][model]['twist']['gamma']
             expect(page.locator('#gb-map-value')).to_contain_text(f'{gamma:.3f} J/m²')
             page.locator('#gb-a').press('ArrowRight')
             expect(page.locator('#gb-map-value')).to_contain_text('Δγ')
+        page.goto(url+'#grain-boundary?type=twist&model=omni')
+        for kind,face in [('tilt','Cu(0−21) / Cu(0−12)'),('twist','Cu(100) / Cu(100)')]:
+            button=page.locator(f'#gb-facets [data-gb="{kind}"]')
+            button.click()
+            expect(button).to_have_attribute('aria-pressed','true')
+            expect(page.locator('#gb-plane')).to_have_text(face)
+            expect(page.locator('#gb-pes-method')).to_contain_text(face+' · Σ5 '+kind.title()+' · 강체 이동')
+            expect(page.locator('#gb-minimum')).to_be_enabled()
+            assert page.url.endswith('type='+kind+'&model=omni')
         periodic = json.loads((site/'catalog.json').read_text())['periodic_interfaces']
         for key, ref in periodic.items():
             page.goto(url+'#'+key+'?view=overview')
