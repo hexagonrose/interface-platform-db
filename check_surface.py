@@ -72,7 +72,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
             assert page.evaluate('selectedFacet.atoms') == facet['atoms']
         for model in ('omni', 'nano', 'mace'):
             page.goto(url + '#grain-boundary?type=twist&model=' + model)
-            expect(page.locator('#gb-map-title')).to_have_text('Σ5 Twist · 강체 이동 PES')
+            expect(page.locator('#gb-map-title')).to_have_text('미끄럼 PES')
+            expect(page.locator('#gb-pes-method')).to_have_text('Σ5 Twist · 강체 이동')
             gamma = json.loads((site/'catalog.json').read_text())['grain_boundary_models'][model]['twist']['gamma']
             expect(page.locator('#gb-map-value')).to_contain_text(f'{gamma:.3f} J/m²')
             page.locator('#gb-a').press('ArrowRight')
@@ -97,6 +98,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
             page.goto(url+'#'+record['id']+'?view=overview')
             expect(page.locator('#condition-choice')).to_have_count(0)
             frame=page.frame_locator('#overview-pes')
+            expect(frame.get_by_role('heading',name='미끄럼 PES',exact=True)).to_be_visible()
+            expect(frame.locator('#pes-method')).not_to_be_empty()
+            expect(page.locator('#pair-resources > dl > dt')).to_have_text(['PES 지도 비교','용질 편석'])
             expect(frame.locator('#minimum')).to_have_text('이 지도의 최저점')
             expect(frame.locator('#atoms')).to_be_visible()
             expect(frame.locator('.energy dt')).to_contain_text(['계면에너지','상대에너지','계면 간격'])
@@ -110,7 +114,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
             grid=json.loads((site/'03_periodic_interface'/f'{slug}-normal.json').read_text())
             page.goto(url+'#builder-'+slug+'?view=overview')
             frame=page.frame_locator('#overview-pes')
-            expect(frame.get_by_role('heading',name='무진공 계면 PES')).to_be_visible()
+            expect(frame.get_by_role('heading',name='미끄럼 PES',exact=True)).to_be_visible()
             for i in (0,1):
                 expect(frame.locator('#value')).to_have_text(f"{grid['gamma_J_m2'][0][i]:.4f}")
                 expect(frame.locator('#gap-reading')).to_have_text(f"{grid['gap_A'][0][i]:.3f}")
@@ -136,6 +140,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
         expect(frame.locator('#minimum')).to_be_disabled()
         for key in ['cugphase-mpa','builder-cu100-ni2si001-c1']:
             page.goto(url+'#'+key+'?view=overview')
+            expect(page.locator('#overview-panel')).to_have_attribute('data-record',key)
+            expect(page.locator('#pair-resources')).not_to_have_attribute('open','')
+            page.locator('#pair-resources > summary').click()
             expect(page.locator('#screen-table')).to_be_hidden()
             expect(page.locator('#screen-chart button')).to_have_count(6)
             page.locator('#site-solutes [data-solute=Ni]').click()

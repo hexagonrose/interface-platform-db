@@ -230,7 +230,11 @@ if(!data.uploaded && id==='builder-cu100-ni100-c1' && (!layers || location.pathn
  link.textContent=layers?'기준 간격 정밀 지도 (21×21)':'간격별 지도 (11×11)';
  document.querySelector('.grid section:first-child').append(link);
 }
-document.querySelector('.grid section h2').textContent=periodicOnly?(data.gaps?'무진공 계면 PES':'무진공 PES 미수록'):'미끄럼 PES';
+const mapTitle=document.querySelector('.grid section h2');
+mapTitle.textContent='미끄럼 PES';
+const method=document.createElement('small');
+method.id='pes-method';method.textContent=data.gaps?'무진공 주기 셀 · 법선 완화':data.geometry_only?(periodicOnly?'구조 미리보기 · 무진공 PES 미수록':'구조 미리보기 · PES 미수록'):data.periodic_pair?'주기 셀 · 강체 이동':'고정 간격 · 강체 이동';
+mapTitle.closest('.bar').after(method);
 const el=id=>document.getElementById(id);
 let layer=baseLayer,grid=layer?.gamma??data.gamma;
 let n=grid?grid.length-1:20;
