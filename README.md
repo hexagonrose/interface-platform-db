@@ -8,6 +8,13 @@ MLIP-based database of metal surfaces, interfaces and alloying-element energetic
 - 2026-11-18 기준 고정본: [`v2026.11.18`](https://github.com/hexagonrose/interface-platform-db/tree/v2026.11.18) (`catalog.json` SHA-256 `d8603adfc76383a25a35084e733451b60c2b73f7cad4327840cc68f273e836a5`)
 - 계산 모델: SevenNet-Omni, MPA modal
 
+## Cu / G-phase
+
+[Cu와 G상의 면 조합](https://hexagonrose.github.io/interface-platform-db/#cugphase-mpa?view=overview)에서 셀을 선택하면 같은 절단 위치의 계면과 자유 슬랩을 전환할 수 있습니다. [G상 표면](https://hexagonrose.github.io/interface-platform-db/#gphase-surface-structures?view=slab)에서는 6개 면, 19개 절단 위치를 비교합니다. 구조 다운로드는 계산한 주기셀 단위이며 2×2 반복은 화면 표시에만 적용됩니다.
+
+- [계면 CSV](05_cug_faces/interfaces.csv)는 각 종결면에서 48개 시작 배열을 선별하고 두 후보를 완화한 뒤 낮은 값을 담습니다. 면 조합 표는 그중 최저값입니다. G(100)은 모든 Cu 면에서 네 절단 위치를 조사했고, 나머지 G상 면은 같은 지수에서 2~5개, 교차 조합에서 한 개씩 조사했습니다.
+- 계면에너지는 Cu 벌크와 면내 변형을 적용한 G상 벌크를 기준으로 두 계면의 초과 에너지를 2A로 나눈 값입니다. strain_J_m2는 무변형 G상 벌크를 기준으로 삼을 때 더할 값입니다. [자유 슬랩 CSV](05_cug_faces/slabs.csv)는 무변형 벌크 기준 양면 평균을 담습니다. 각 표의 구조는 [계산 목록](05_cug_faces/results.json)의 파일명과 SHA-256으로 대조할 수 있습니다.
+
 ## Interface PES 업로드
 
 기존 Builder 계면의 동일 정합 셀에서 계산한 **고정 간격 a/b 지도 한 장**을 [02_interface_pes](02_interface_pes)에 JSON 하나로 추가합니다. `53_interface_gap_grid/00_scan.py`의 검증된 출력을 그대로 올릴 수 있습니다. 기준 지도 예시는 [Cu(110)/Ni(110)](02_interface_pes/builder-cu110-ni110-c1_dz+0.00.json)입니다.

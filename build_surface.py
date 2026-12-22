@@ -53,6 +53,31 @@ def validate(path, data):
                     for i in face['indices']), 'invalid Wulff face')
 
 
+def copper_g_faces(out, checkpoint):
+    folder = ROOT / '05_cug_faces'
+    data = json.loads((folder/'results.json').read_text())
+    require(data['checkpoint_sha256'] == checkpoint, 'inconsistent G-phase model')
+    seen = set()
+    for row in [*data['interfaces'], *data['slabs'].values()]:
+        path = folder / row['file']
+        require(path.parent == folder and path.suffix == '.extxyz' and
+                hashlib.sha256(path.read_bytes()).hexdigest() == row['sha256'], 'Cu/G structure mismatch')
+        count = int(path.read_text().splitlines()[0])
+        cu = row['n_Cu']
+        require(count == row['atoms'] and 0 <= cu < count and (count-cu)%29 == 0, 'Cu/G atom count')
+        excess = row['energy_eV'] - cu*data['Cu_ref_eV_atom'] - (count-cu)*row['G_ref_eV_atom']
+        gamma = excess*16.02176634/(2*row['area_A2'])
+        require(abs(gamma-row['gamma_J_m2']) < 1e-7 and row['fmax_eV_A'] < .00345, 'Cu/G energy or force')
+        key = f"G{row['G']}_T{row['termination']}"
+        require(row['cut'] == data['slabs'][key]['cut'], 'mismatched G termination')
+        if cu:
+            require(row['traction_eV_A3'] < .00045, 'Cu/G residual traction')
+            seen.add((row['Cu'], row['G']))
+    require(seen == {(a,b) for a in data['faces'] for b in data['faces']}, 'missing Cu/G pair')
+    shutil.copytree(folder, out/folder.name, dirs_exist_ok=True)
+    return data
+
+
 def build(out):
     out.mkdir(parents=True, exist_ok=True)
     phases = out / '01_surface'
@@ -138,6 +163,7 @@ def build(out):
             require(ref['interfaces'] == 2 and v['gap_A'] > 0 and abs(v['gamma_J_m2'] - excess*16.02176634/(2*ref['area_A2'])) < 1e-7, 'periodic energy mismatch')
     shutil.copytree(periodic_dir, out / periodic_dir.name, dirs_exist_ok=True)
     db['periodic_interfaces'] = periodic
+    db['cug_faces'] = copper_g_faces(out, records['gphase-surface-structures']['provenance']['checkpoint_sha256'])
     db['records'] = list(records.values())
     write_json(out / 'catalog.json', db)
     db['records'] = [stubs.get(r['id'], r) for r in db['records']]

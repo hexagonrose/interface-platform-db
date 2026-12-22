@@ -1,6 +1,7 @@
 """Exercise every uploaded phase and its Wulff models before deploying Pages."""
 import json
 import os
+import re
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -159,6 +160,28 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=site)) as 
             expect(page.locator('#seg-pins [data-pin=upper_contact_1]')).to_have_attribute('aria-pressed','true')
             page.locator('#seg-pins [data-pin=interior_1]').press('Enter')
             expect(page.locator('#screen-readout')).to_contain_text('0.0000 eV')
+        page.goto(url+'#cugphase-mpa?view=overview')
+        faces = page.locator('#overview-panel cug-faces')
+        expect(faces.locator('[data-group]')).to_have_count(36)
+        faces.locator('[data-mode="pair"]').click()
+        faces.locator('[data-group="6"]').click()
+        picker = faces.locator('select')
+        expect(picker.locator('option')).to_have_count(4)
+        picker.select_option(index=1)
+        canvas = faces.locator('canvas')
+        expect(canvas).to_have_attribute('data-file', re.compile(r'Cu110_G100_T[1-4]\.extxyz'))
+        target = canvas.get_attribute('data-file').split('_',1)[1]
+        faces.locator('[data-mode="slab"]').click()
+        expect(canvas).to_have_attribute('data-file', target)
+        expect(faces.locator('.cg-download')).to_have_attribute('href', '05_cug_faces/'+target)
+        faces.locator('[data-tile]').click()
+        expect(faces.locator('[data-tile]')).to_have_attribute('aria-pressed','true')
+        faces.locator('a[href*="gphase-surface"]').click()
+        library = page.locator('#cug-slab-library')
+        expect(library.locator('[data-group]')).to_have_count(19)
+        library.locator('[data-group]').last.click()
+        expect(library.locator('canvas')).to_have_attribute('data-file','G311_T2.extxyz')
+        assert library.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         page.goto(url+'periodic_pes.html')
         page.locator('#orientation').select_option('1')
         page.locator('#group-min').click()
