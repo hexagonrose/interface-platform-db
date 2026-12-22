@@ -8,6 +8,10 @@ MLIP-based database of metal surfaces, interfaces and alloying-element energetic
 - 2026-11-18 기준 고정본: [`v2026.11.18`](https://github.com/hexagonrose/interface-platform-db/tree/v2026.11.18) (`catalog.json` SHA-256 `d8603adfc76383a25a35084e733451b60c2b73f7cad4327840cc68f273e836a5`)
 - 계산 모델: SevenNet-Omni, MPA modal
 
+## Cu / G상과 Cu / δ-Ni₂Si 비교
+
+[계면에너지 비교](https://hexagonrose.github.io/interface-platform-db/05_cug_faces/compare.html)에서 Cu 면별 최저값과 84개 면 조합을 확인할 수 있습니다. [완화 결과 CSV](05_cug_faces/comparison.csv)의 baseline=1은 T1의 최초 두 시작점입니다. 전체 386행에는 추가 종결면과 시작점도 포함됩니다. plane은 석출상 결정면이며 (001), (010), (011)은 앞의 0을 보존해 읽습니다. 값은 변형된 석출상 벌크 기준 양면 평균입니다. 아래 G상 구조 뷰어는 최초 128개 완화 결과를 사용하므로 추가 탐색을 포함하는 비교표와 최저값이 다를 수 있습니다.
+
 ## Cu / G-phase
 
 [Cu와 G상의 면 조합](https://hexagonrose.github.io/interface-platform-db/#cugphase-mpa?view=overview)에서 셀을 선택하면 같은 절단 위치의 계면과 자유 슬랩을 전환할 수 있습니다. [G상 표면](https://hexagonrose.github.io/interface-platform-db/#gphase-surface-structures?view=slab)에서는 6개 면, 19개 절단 위치를 비교합니다. 구조 다운로드는 계산한 주기셀 단위이며 2×2 반복은 화면 표시에만 적용됩니다.

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cu/G상 · Cu/δ-Ni₂Si 계면에너지 비교 | Interface DB</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('interface-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#18181b;--muted:#545961;--line:#dedfe3;--soft:#f4f5f6;--paper:white;--g:#006e67;--d:#6945af}
+[data-theme=dark]{--ink:#f4f4f5;--muted:#b5b6bf;--line:#404147;--soft:#242529;--paper:#161619;--g:#58d4c3;--d:#bca1ff}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main,nav{width:min(1140px,93%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{padding:15px 0;font-weight:650}
+a{color:inherit;text-underline-offset:4px}
+nav a:first-child{text-decoration:none;font-size:16px}
+h1{text-wrap:balance;margin:28px 0 4px;letter-spacing:-.04em;font-size:clamp(23px,3vw,32px)}
+h2{font-size:18px;margin:0}
+h3{font-size:16px;margin:12px 0 6px}
+p{margin:5px 0;color:var(--muted)}
+section{margin:26px 0}
+button{cursor:pointer;color:inherit;border:0;background:none;font:inherit}
+[role=group]{background:var(--soft);border-radius:8px;padding:3px}
+[role=group] button{padding:6px 12px;font-weight:600;border-radius:6px}
+[role=group] [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+table{width:100%;text-align:center;border-collapse:collapse;font-size:15px}
+th{font-weight:600}
+#best{margin:14px 0 8px}
+#best th,#best td{padding:8px 4px;border-bottom:1px solid var(--line)}
+thead{font-size:13px;color:var(--muted)}
+#best thead{background:var(--soft)}
+#best td span{font-size:13px;color:var(--muted);display:inline-block;margin-left:10px}
+.g,.d{font-weight:700}
+.g{color:var(--g)}.d{color:var(--d)}
+.axis{width:32%}
+.track{position:relative;background:linear-gradient(to right,transparent calc(50% - .5px),var(--muted) 0 calc(50% + .5px),transparent 0);height:24px}
+.track i{position:absolute;height:10px;top:7px;background:currentColor;border-radius:2px}
+.maps{display:grid;grid-template-columns:7fr 9fr;gap:24px}
+.maps table{table-layout:fixed;font-size:13px}
+.maps th,.maps td{padding:1px}
+.maps button{width:100%;padding:10px 0;border-radius:4px;font-variant-numeric:tabular-nums}
+.maps button:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid var(--ink);outline-offset:0}
+#detail{background:var(--soft);padding:12px 16px;margin:14px 0;border-radius:6px}
+#detail p{margin:2px 0}
+.scale{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.scale i{width:108px;height:9px;background:linear-gradient(90deg,hsl(206 61% 30%),hsl(206 61% 96%));border-radius:2px}
+details{border-top:1px solid var(--line);padding:16px 0 36px}
+summary{font-weight:650;cursor:pointer}
+@media(max-width:920px){.maps{grid-template-columns:1fr;gap:4px}.axis{display:none}}
+@media(max-width:640px){
+ body{font-size:13px}h1{margin-top:20px}section{margin:22px 0}table{font-size:14px}
+ #best td span{display:block;font-size:11px;margin:0}
+ #best th,#best td{padding:6px 2px}thead{font-size:12px}
+ .maps table,.maps thead{font-size:clamp(10px,2.9vw,13px)}
+ [role=group] button{padding:6px 9px}
+}
+</style>
+</head>
+<body>
+<header><nav><a href="../#cugphase-mpa?view=overview">← Interface DB</a><a href="comparison.csv" download>완화 결과 386건 ↓ CSV</a></nav></header>
+<main>
+<h1>Cu/G상과 Cu/δ-Ni₂Si 계면에너지 비교</h1>
+<p>SevenNet-Omni (MPA) · 0 K · 무진공 주기셀 · 두 계면의 평균 γ (J/m²)</p>
+<section>
+<div class="row"><h2>Cu 결정면별 최저 계면에너지</h2>
+<div role="group" aria-label="비교 범위"><button id="base" aria-pressed="true">T1 · 두 시작점</button><button id="all" aria-pressed="false">추가 탐색 포함</button></div></div>
+<p id="scope" role="status">계산 결과를 불러오는 중입니다.</p>
+<table id="best">
+<thead><tr><th>Cu 면</th><th>G상</th><th>δ-Ni₂Si</th><th class="axis">← δ-Ni₂Si가 낮음　　 G상이 낮음 →</th><th>Δγ (δ − G)</th></tr></thead>
+<tbody></tbody></table>
+<p><strong>Cu(100)·(110)에서는 δ-Ni₂Si가, 나머지 네 면에서는 G상이 낮습니다.</strong> 추가 탐색 후에도 이 순서는 유지됩니다. 차이는 Cu(110)에서 가장 크고(0.2091 J/m²), Cu(211)에서 가장 작습니다(약 0.011 J/m²).</p>
+</section>
+<section>
+<div class="row"><h2>면 조합별 최저값</h2><div class="scale">낮음 0.5 <i></i> 1.4 높음 · J/m²</div></div>
+<p>행은 Cu 면, 열은 석출상 면입니다. 값을 누르면 종결면과 시작점별 결과를 볼 수 있습니다.</p>
+<div class="maps">
+<div><h3>G상 (Mn₆Ni₁₆Si₇) · 36쌍</h3><table id="G" aria-label="Cu와 G상"></table></div>
+<div><h3>δ-Ni₂Si · 48쌍</h3><table id="Ni2Si" aria-label="Cu와 δ-Ni₂Si"></table></div>
+</div>
+<div id="detail" aria-live="polite"></div>
+<p id="change" hidden>Cu(210)/δ(011)은 T1에서 1.1515, T2에서 0.8850 J/m²입니다. T2를 포함하면 Cu(210)에서 가장 낮은 δ상 면이 (010)에서 (011)로 바뀝니다.</p>
+<p>두 상에서 조사한 면 수와 면내 이동 범위가 다릅니다. 이 표의 최저값만으로 실제 석출상 선택이나 입계 막 형성을 판정할 수 없습니다.</p>
+</section>
+<details open><summary>계산 조건과 해석 범위</summary>
+<p>각 면 조합에서 한 가지 면내 정합을 사용했습니다. 종결면마다 4 × 4개 면내 위치와 간격 1.6, 2.0, 2.4 Å를 조합한 48점에서 두 시작점을 골라 원자 좌표와 세 번째 셀 벡터를 완화했습니다. G상은 Cu 원시벡터, δ상은 두 격자의 상대 이동 주기(CNID)를 사용했습니다.</p>
+<p>γ = (E − N<sub>Cu</sub> μ<sub>Cu</sub> − N<sub>상</sub> μ<sub>상</sub>) / (2A). 석출상 벌크에 계면과 같은 면내 변형을 적용했습니다. CSV의 strain_J_m2는 무변형 벌크를 기준으로 삼을 때 더하는 값입니다. Δγ는 각 Cu 면에서 δ상 최저값과 G상 최저값의 차이입니다.</p>
+<p>종결면 번호는 상과 면마다 따로 매깁니다. CSV의 baseline=1은 T1의 최초 두 시작점입니다. 추가 탐색까지 합하면 G상은 면 조합별로 1~5개 종결면을 조사했고, 다섯 조건에서는 시작점을 6개로 늘렸습니다. δ상은 모든 면 조합에서 T1·T2를 조사했습니다. 두께 수렴과 전체 회전각 탐색은 남아 있습니다.</p>
+<p><a href="../#cugphase-mpa?view=overview">G상 구조 뷰어</a>에는 최초 128개 완화 결과에서 고른 구조가 표시됩니다. 추가 탐색을 포함하면 최저값이 달라질 수 있습니다.</p>
+</details>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const cu=['100','110','111','210','211','311'];
+const planes={G:cu,Ni2Si:['100','010','001','110','101','011','111','210']};
+const label={G:'G',Ni2Si:'δ-Ni₂Si'};
+let rows, selected='Ni2Si-110-001';
+function show(key) {
+  selected=key;
+  const [phase,a,b]=key.split('-');
+  document.querySelectorAll('.maps button').forEach(btn=>btn.setAttribute('aria-pressed',btn.id===key));
+  const group=rows.filter(r=>r.phase===phase && r.cu===a && r.plane===b);
+  const terms=[...new Set(group.map(r=>r.term))].sort();
+  el('detail').innerHTML='<strong>Cu('+a+') / '+label[phase]+'('+b+') · 시작점별 γ (J/m²)</strong>'+
+    terms.map(t=>'<p>T'+t+'　'+group.filter(r=>r.term===t).map(r=>r.gamma.toFixed(6)).join(' · ')+'</p>').join('');
+}
+function render(data,expanded) {
+  el('change').hidden=!expanded;
+  rows=expanded?data:data.filter(r=>r.base);
+  el('base').setAttribute('aria-pressed',!expanded);
+  el('all').setAttribute('aria-pressed',expanded);
+  el('scope').textContent=expanded?'조사한 종결면과 시작점을 모두 포함합니다. G상 194건, δ상 192건으로 면 조합마다 탐색량이 다릅니다.':'각 면 조합에서 T1의 최초 두 시작점만 비교합니다. G상 6개 면과 δ상 8개 면에서 각각 최저값을 골랐습니다.';
+  const best=(phase,a,b)=>rows.find(r=>r.phase===phase && r.cu===a && (!b || r.plane===b));
+  const value=r=>'<td>'+r.gamma.toFixed(4)+' <span>('+r.plane+') T'+r.term+'</span></td>';
+  document.querySelector('#best tbody').innerHTML=cu.map(a=>{
+    const g=best('G',a),d=best('Ni2Si',a),diff=d.gamma-g.gamma;
+    const color=diff>0?'g':'d',w=Math.abs(diff)*200;
+    return '<tr><th>('+a+')</th>'+value(g)+value(d)+'<td class="axis"><div class="track"><i class="'+color+'" style="width:'+w+'%;'+(diff>0?'left':'right')+':50%"></i></div></td><td class="'+color+'">'+(diff>0?'+':'−')+Math.abs(diff).toFixed(4)+'</td></tr>';
+  }).join('');
+  for(const [phase,cols] of Object.entries(planes)){
+    el(phase).innerHTML='<thead><tr><th>Cu</th>'+cols.map(b=>'<th>'+b+'</th>').join('')+'</tr></thead><tbody>'+
+      cu.map(a=>'<tr><th>'+a+'</th>'+cols.map(b=>{
+        const r=best(phase,a,b),light=30+(r.gamma-.5)*66/.9;
+        return '<td><button id="'+[phase,a,b].join('-')+'" aria-label="Cu('+a+') / '+label[phase]+'('+b+') T'+r.term+', '+r.gamma.toFixed(6)+' J/m²" style="background:hsl(206 61% '+light+'%);color:'+(light<44?'white':'#06111b')+'">'+r.gamma.toFixed(3)+'</button></td>';
+      }).join('')+'</tr>').join('')+'</tbody>';
+  }
+  show(selected);
+}
+document.querySelector('.maps').onclick=e=>{if(e.target.matches('button'))show(e.target.id)};
+fetch('comparison.csv').then(r=>r.text()).then(text=>{
+  const data=text.trim().split(/\r?\n/).slice(1).map(line=>{
+    const [phase,cu,plane,term,base,gamma]=line.split(',');
+    return {phase,cu,plane,term,base:base==='1',gamma:Number(gamma)};
+  }).sort((a,b)=>a.gamma-b.gamma);
+  if(data.length!==386)throw Error('Incomplete dataset');
+  render(data,false);
+  el('base').onclick=()=>render(data,false);
+  el('all').onclick=()=>render(data,true);
+}).catch(()=>el('scope').textContent='계산 결과를 불러오지 못했습니다. 위의 CSV 링크를 확인해 주세요.');
+</script>
+</body></html>
