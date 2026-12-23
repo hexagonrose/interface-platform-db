@@ -10,13 +10,16 @@ MLIP-based database of metal surfaces, interfaces and alloying-element energetic
 
 ## Cu / G상과 Cu / δ-Ni₂Si 비교
 
-[계면에너지 비교](https://hexagonrose.github.io/interface-platform-db/05_cug_faces/compare.html)에서 Cu 면별 최저값과 84개 면 조합을 확인할 수 있습니다. [완화 결과 CSV](05_cug_faces/comparison.csv)의 baseline=1은 T1의 최초 두 시작점입니다. 전체 386행에는 추가 종결면과 시작점도 포함됩니다. plane은 석출상 결정면이며 (001), (010), (011)은 앞의 0을 보존해 읽습니다. 값은 변형된 석출상 벌크 기준 양면 평균입니다. 아래 G상 구조 뷰어는 최초 128개 완화 결과를 사용하므로 추가 탐색을 포함하는 비교표와 최저값이 다를 수 있습니다.
+[계면에너지 비교](https://hexagonrose.github.io/interface-platform-db/05_cug_faces/compare.html)에서 Cu 면별 최저값과 84개 면 조합을 확인할 수 있습니다. [완화 결과 CSV](05_cug_faces/comparison.csv)의 baseline=1은 T1의 최초 두 시작점입니다. 전체 386행에는 추가 종결면과 시작점도 포함됩니다. plane은 석출상 결정면이며 (001), (010), (011)은 앞의 0을 보존해 읽습니다. 값은 변형된 석출상 벌크 기준 양면 평균입니다. 구조 뷰어는 추가 탐색까지 포함한 종결면별 최저값을 표시합니다. G상 87개와 [δ-Ni₂Si 96개](https://hexagonrose.github.io/interface-platform-db/#builder-cu111-ni2si011-c1?view=overview) 구조를 내려받을 수 있습니다.
+
+- [Grain Boundary](https://hexagonrose.github.io/interface-platform-db/#grain-film)에서 Cu{211} / Cu{110} 빈 입계와 G{111}·δ(001) 막을 비교합니다. γ는 접촉면당 평균입니다. 2 nm 막 형성 추정값은 희석 고용체 기준의 벌크 항과 정합 변형 항을 포함합니다. [정합 204개](05_cug_faces/matches.csv) · [에너지](05_cug_faces/boundary.csv)
+- [Precipitate Morphology](https://hexagonrose.github.io/interface-platform-db/#precipitate-morphology)에는 같은 상에서 석출량을 고정한 네 형상의 [에너지](05_cug_faces/shapes.csv)와 완화 단면이 있습니다. 각 형상은 0 K 시작점 한 개를 사용했습니다. 두 상은 연속막 기준이 서로 다릅니다. 두 화면의 EXTXYZ는 원소·좌표·셀과 태그를 담습니다.
 
 ## Cu / G-phase
 
 [Cu와 G상의 면 조합](https://hexagonrose.github.io/interface-platform-db/#cugphase-mpa?view=overview)에서 셀을 선택하면 같은 절단 위치의 계면과 자유 슬랩을 전환할 수 있습니다. [G상 표면](https://hexagonrose.github.io/interface-platform-db/#gphase-surface-structures?view=slab)에서는 6개 면, 19개 절단 위치를 비교합니다. 구조 다운로드는 계산한 주기셀 단위이며 2×2 반복은 화면 표시에만 적용됩니다.
 
-- [계면 CSV](05_cug_faces/interfaces.csv)는 각 종결면에서 48개 시작 배열을 선별하고 두 후보를 완화한 뒤 낮은 값을 담습니다. 면 조합 표는 그중 최저값입니다. G(100)은 모든 Cu 면에서 네 절단 위치를 조사했고, 나머지 G상 면은 같은 지수에서 2~5개, 교차 조합에서 한 개씩 조사했습니다.
+- [계면 CSV](05_cug_faces/interfaces.csv)는 종결면별로 48개 시작 배열을 탐색하고 2개 또는 6개를 완화한 뒤 최저값을 담습니다. 면 조합 표는 조사한 종결면 중 최저값입니다.
 - 계면에너지는 Cu 벌크와 면내 변형을 적용한 G상 벌크를 기준으로 두 계면의 초과 에너지를 2A로 나눈 값입니다. strain_J_m2는 무변형 G상 벌크를 기준으로 삼을 때 더할 값입니다. [자유 슬랩 CSV](05_cug_faces/slabs.csv)는 무변형 벌크 기준 양면 평균을 담습니다. 각 표의 구조는 [계산 목록](05_cug_faces/results.json)의 파일명과 SHA-256으로 대조할 수 있습니다.
 
 ## Interface PES 업로드

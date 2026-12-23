@@ -74,6 +74,26 @@ def copper_g_faces(out, checkpoint):
             require(row['traction_eV_A3'] < .00045, 'Cu/G residual traction')
             seen.add((row['Cu'], row['G']))
     require(seen == {(a,b) for a in data['faces'] for b in data['faces']}, 'missing Cu/G pair')
+    require(len(data['interfaces']) == 87, 'missing G terminations')
+    study = json.loads((folder/'study.json').read_text())
+    require({r['name'] for r in study['boundary']} == {'dry','G','delta'}, 'missing grain boundary')
+    require({r['name'] for r in study['shapes']} ==
+            {f'{p}_{s}' for p in ('G','delta') for s in ('film','lens','sphere','plate')}, 'missing morphology')
+    for row in [*data['delta'], *study['boundary'], *study['shapes']]:
+        path = folder / row['file']
+        require(path.parent == folder and path.suffix == '.extxyz' and
+                hashlib.sha256(path.read_bytes()).hexdigest() == row['sha256'], 'structure mismatch')
+        lines = path.read_text().splitlines()
+        require(int(lines[0]) == row['atoms'] == len(lines)-2, 'structure atom count')
+    seen = set()
+    for r in data['delta']:
+        cu = r['n_Cu']
+        excess = r['energy_eV'] - cu*data['Cu_ref_eV_atom'] - (r['atoms']-cu)*r['ref_eV_atom']
+        require(abs(excess*16.02176634/(2*r['area_A2'])-r['gamma_J_m2']) < 1e-7 and
+                r['fmax_eV_A'] < .00345 and r['traction_eV_A3'] < .00045, 'Cu/delta convergence or energy')
+        seen.add((r['Cu'],r['Ni2Si'],r['termination']))
+    require(len(data['delta']) == 96 and seen == {(a,b,t) for a in data['faces']
+            for b in ('100','010','001','110','101','011','111','210') for t in (1,2)}, 'missing Cu/delta cut')
     shutil.copytree(folder, out/folder.name, dirs_exist_ok=True)
     return data
 

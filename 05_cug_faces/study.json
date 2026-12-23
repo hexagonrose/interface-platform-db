@@ -1,0 +1,109 @@
+{
+ "boundary": [
+  {
+   "name": "dry",
+   "atoms": 8830,
+   "file": "cell72_dry_second.extxyz",
+   "sha256": "73010b8d3986c04199857c927803e31b146242ee736838b3dec176d33fd20d15",
+   "gamma": 0.9507471035950908
+  },
+  {
+   "name": "G",
+   "atoms": 18226,
+   "file": "cell72_G_second.extxyz",
+   "sha256": "153d43fac5d6522e7d391bd956561e96f68355cdf023d7a436f3199a835a5f3a",
+   "gamma": 1.033329416733424,
+   "replace": 1.115911729871757,
+   "strain": 0.17214466392440886,
+   "bulk": -11.341421692748785,
+   "equivalent_nm": 1.9863667070307467,
+   "estimate_2nm": -10.130024873164038
+  },
+  {
+   "name": "delta",
+   "atoms": 19702,
+   "file": "cell72_delta_resume.extxyz",
+   "sha256": "12c98341c2f0241325f9c213caf2c4cfe6cc4408170791cbea4b89924459bb3a",
+   "gamma": 1.2252955412988646,
+   "replace": 1.4998439790026383,
+   "strain": 0.01648367404856773,
+   "bulk": -13.384804721793046,
+   "equivalent_nm": 2.1424625251733995,
+   "estimate_2nm": -10.979553808048518
+  }
+ ],
+ "shapes": [
+  {
+   "name": "G_film",
+   "atoms": 26912,
+   "file": "cell73_G_film.extxyz",
+   "sha256": "cbdb109cee9d2a3785d031fb845a0e2675cfa1340c3f7e326c38ea16ca4b8afc",
+   "n": 3132,
+   "value": 0.0,
+   "width": 0.722
+  },
+  {
+   "name": "delta_film",
+   "atoms": 27404,
+   "file": "cell73_delta_film.extxyz",
+   "sha256": "1167edf4d210a979e6bfa12c86f91f3acdfef7425271579fb6fad3a29e434eef",
+   "n": 3624,
+   "value": 0.0,
+   "width": 0.764
+  },
+  {
+   "name": "G_sphere",
+   "atoms": 28296,
+   "file": "cell73_G_sphere.extxyz",
+   "sha256": "0bf1afda843d6c8e1b87163a31be877b057e81fcb95aa87b468ca3da0157bdf2",
+   "n": 3132,
+   "value": -25.543096786789427,
+   "width": 4.016
+  },
+  {
+   "name": "delta_sphere",
+   "atoms": 28471,
+   "file": "cell73_delta_sphere.extxyz",
+   "sha256": "afce2f4202facb40abc1d422738846e75fd3611d7bf070f23cb52b661a65485d",
+   "n": 3624,
+   "value": -39.32545684276863,
+   "width": 4.141
+  },
+  {
+   "name": "G_lens",
+   "atoms": 28319,
+   "file": "cell73_G_lens.extxyz",
+   "sha256": "0b2a0b71b6f0f73c7acb39e0e877330a01667dc5cd3d23c2eea4b0321acfd598",
+   "n": 3132,
+   "value": -34.453523732234565,
+   "width": 2.886
+  },
+  {
+   "name": "delta_lens",
+   "atoms": 28467,
+   "file": "cell73_delta_lens.extxyz",
+   "sha256": "01ee2517c21e04e90f99e0f23dcc85ec5b7ac16642939b9ba7c3d738dd6a2875",
+   "n": 3624,
+   "value": -41.479325521164,
+   "width": 3.013
+  },
+  {
+   "name": "G_plate",
+   "atoms": 28256,
+   "file": "cell73_G_plate.extxyz",
+   "sha256": "32d1a98f1f7fe6501c40f6b34284f2d71f8e767bd45adb64d99d427aff2d30cb",
+   "n": 3132,
+   "value": -29.904532049183345,
+   "width": 2.15
+  },
+  {
+   "name": "delta_plate",
+   "atoms": 28417,
+   "file": "cell73_delta_plate.extxyz",
+   "sha256": "44912c2eac254c364f03b83a32ab337af264d97664ff1ab2e2ceee5c911967cf",
+   "n": 3624,
+   "value": -37.66260375918614,
+   "width": 2.216
+  }
+ ]
+}

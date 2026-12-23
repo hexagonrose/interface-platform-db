@@ -4,27 +4,30 @@ class CuGFaces extends HTMLElement {
   connectedCallback() {
     const {faces, slabs, interfaces, model} = DB.cug_faces;
     this.slabOnly = this.hasAttribute('slabs-only');
+    this.delta = this.hasAttribute('delta');
+    this.phase = this.delta ? 'δ' : 'G';
+    const material = this.delta ? 'δ-Ni₂Si' : 'G상';
     this.slab = this.slabOnly;
     this.tiled = false;
-    const rows = this.slabOnly ? Object.values(slabs) : interfaces;
-    const columns = this.slabOnly ? [...new Set(rows.map(r => r.termination))] : faces;
+    const rows = this.slabOnly ? Object.values(slabs) : this.delta ? DB.cug_faces.delta : interfaces;
+    const columns = this.slabOnly ? [...new Set(rows.map(r => r.termination))] : this.delta ? [...new Set(rows.map(r => r.Ni2Si))] : faces;
     const matrix = faces.map(face => columns.map(col => {
       const candidates = rows.filter(r => this.slabOnly ?
-        r.G === face && r.termination === col : r.Cu === face && r.G === col);
+        r.G === face && r.termination === col : r.Cu === face && (r.G || r.Ni2Si) === col);
       return candidates.sort((a,b) => a.gamma_J_m2 - b.gamma_J_m2);
     }));
     this.groups = matrix.flat();
     const minima = this.groups.filter(group => group.length).map(group => group[0].gamma_J_m2);
     const low = Math.min(...minima), high = Math.max(...minima);
-    const title = this.slabOnly ? 'G상 자유 슬랩의 표면에너지' : 'Cu / G상 계면에너지';
+    const title = this.slabOnly ? 'G상 자유 슬랩의 표면에너지' : `Cu / ${material} 계면에너지`;
     const help = this.slabOnly ? '행은 G상 결정면, 열은 같은 면의 절단 위치입니다.' :
-      '행은 Cu, 열은 G상 결정면입니다. 면 조합별 최저값을 누르면 구조가 표시됩니다.';
+      `행은 Cu, 열은 ${material} 결정면입니다. 추가 탐색을 포함한 최저값을 누르면 구조가 표시됩니다.`;
     const table = matrix.map((line,i) => `
       <tr><th scope="row">(${faces[i]})</th>${line.map((group,j) => {
         if (!group.length) return '<td>—</td>';
         const r = group[0], value = r.gamma_J_m2;
         const alpha = .07 + .39*(high-value)/(high-low || 1);
-        const name = this.slabOnly ? `G(${r.G}) T${r.termination}` : `Cu(${r.Cu}) / G(${r.G})`;
+        const name = this.slabOnly ? `G(${r.G}) T${r.termination}` : `Cu(${r.Cu}) / ${this.phase}(${r.G || r.Ni2Si})`;
         return `<td><button style="--fill:${alpha}" data-group="${i*columns.length+j}"
           aria-label="${name}, ${value.toFixed(4)} J/m²" aria-pressed="false">${value.toFixed(3)}</button></td>`;
       }).join('')}</tr>`).join('');
@@ -32,26 +35,26 @@ class CuGFaces extends HTMLElement {
       <div class="cg-left">
         <h2>${title} <small>J/m²</small></h2>
         <p>${help}</p>
-        <table aria-label="${title}"><thead><tr><th>${this.slabOnly?'G / T':'Cu / G'}</th>
+        <table aria-label="${title}"><thead><tr><th>${this.slabOnly?'G / T':'Cu / '+this.phase}</th>
           ${columns.map(col=>`<th scope="col">${this.slabOnly?'T'+col:'('+col+')'}</th>`).join('')}
         </tr></thead><tbody>${table}</tbody></table>
         <div class="cg-scale"><span>${low.toFixed(3)}</span><i></i><span>${high.toFixed(3)} J/m²</span></div>
         <p>${model} · 0 K · 양면 평균<span class="cg-coverage"></span></p>
         <details><summary>계산 조건과 참조 에너지</summary>
-          ${this.slabOnly ? '' : `<p>무진공 주기셀에서 Cu의 면내 격자를 고정하고 원자와 세 번째 셀 벡터를 완화했습니다. γ는 전체 에너지에서 Cu 벌크 에너지와 계면과 동일한 면내 변형을 준 G상 벌크 에너지를 빼고 계면 면적의 두 배로 나눈 값입니다.</p>
-          <p>종결면마다 4 × 4 이동과 초기 간격 3개를 탐색한 뒤 두 시작점을 완화했습니다. 면 조합마다 정합 변형과 조사한 종결면 수가 다릅니다.</p>`}
-          <p>T는 G상 각 면의 절단 위치를 나타냅니다. 자유 슬랩은 초기 진공 20 Å, 무변형 G상 벌크 기준이며 두 표면의 평균값입니다. 두께 수렴과 DFT 대조는 미검증입니다.</p>
+          ${this.slabOnly ? '' : `<p>무진공 주기셀에서 Cu의 면내 격자를 고정하고 원자와 세 번째 셀 벡터를 완화했습니다. γ는 전체 에너지에서 Cu 벌크 에너지와 계면과 동일한 면내 변형을 준 ${material} 벌크 에너지를 빼고 계면 면적의 두 배로 나눈 값입니다.</p>
+          <p>종결면마다 4 × 4 이동과 초기 간격 3개를 탐색한 뒤 ${this.delta?'두':'2개 또는 6개'} 시작점을 완화했습니다. 면 조합마다 정합 변형과 조사한 종결면 수가 다릅니다.</p>`}
+          <p>T는 ${material} 각 면의 절단 위치입니다. ${this.delta?'':'자유 슬랩은 초기 진공 20 Å, 무변형 G상 벌크 기준이며 두 표면의 평균값입니다.'} 두께 수렴과 DFT 대조는 미검증입니다.</p>
         </details>
         <div class="cg-links">
-          ${this.slabOnly?'<a href="#cugphase-mpa?view=overview">Cu / G상 계면 비교</a>':'<a href="#gphase-surface-structures?view=slab">자유 슬랩 19개 비교</a>'}
-          ${this.slabOnly?'':'<a href="${CuGFaces.directory}interfaces.csv" download>계면 CSV</a>'}
-          <a href="${CuGFaces.directory}slabs.csv" download>슬랩 CSV</a>
+          ${this.delta?'':this.slabOnly?'<a href="#cugphase-mpa?view=overview">Cu / G상 계면 비교</a>':'<a href="#gphase-surface-structures?view=slab">자유 슬랩 19개 비교</a>'}
+          ${this.slabOnly?'':`<a href="${CuGFaces.directory}${this.delta?'delta':'interfaces'}.csv" download>계면 CSV</a>`}
+          <a ${this.delta?'hidden':''} href="${CuGFaces.directory}slabs.csv" download>슬랩 CSV</a>
         </div>
       </div>
       <div class="cg-right">
         <div class="cg-tools">
-          <div ${this.slabOnly?'hidden':''}><button data-mode="pair">계면</button><button data-mode="slab">G상 슬랩</button></div>
-          <select aria-label="G상 종결면"></select>
+          <div ${this.slabOnly||this.delta?'hidden':''}><button data-mode="pair">계면</button><button data-mode="slab">G상 슬랩</button></div>
+          <select aria-label="${material} 종결면"></select>
         </div>
         <div class="cg-readout" aria-live="polite"><strong></strong><span></span></div>
         <div class="cg-stage">
@@ -112,7 +115,7 @@ class CuGFaces extends HTMLElement {
     button.setAttribute('aria-pressed','true');
     this.group = this.groups[Number(button.dataset.group)];
     if (!this.slabOnly) {
-      const total = Object.values(DB.cug_faces.slabs).filter(r=>r.G===this.group[0].G).length;
+      const total = this.delta ? 2 : Object.values(DB.cug_faces.slabs).filter(r=>r.G===this.group[0].G).length;
       this.querySelector('.cg-coverage').textContent = ` · 종결면 ${this.group.length}/${total}개 계산`;
     }
     this.picker.hidden = this.slabOnly;
@@ -127,16 +130,16 @@ class CuGFaces extends HTMLElement {
     const row = this.slab ? DB.cug_faces.slabs[`G${pair.G}_T${pair.termination}`] : pair;
     const file = CuGFaces.directory+row.file;
     const label = this.slab ? `G(${row.G}) T${row.termination} 표면` :
-      `Cu(${row.Cu}) / G(${row.G}) T${row.termination}`;
+      `Cu(${row.Cu}) / ${this.phase}(${row.G || row.Ni2Si}) T${row.termination}`;
     const detail = this.slab ? `진공 ${row.vacuum_A.toFixed(1)} Å` :
-      `G상 주 변형률 ${row.eps1_pct.toFixed(2)}%, ${row.eps2_pct.toFixed(2)}%`;
+      `${this.phase}상 주 변형률 ${row.eps1_pct.toFixed(2)}%, ${row.eps2_pct.toFixed(2)}%`;
     for (const button of this.querySelectorAll('[data-mode]')) {
       button.setAttribute('aria-pressed', (button.dataset.mode==='slab')===this.slab);
     }
     this.querySelector('.cg-readout strong').textContent = label+' · '+row.gamma_J_m2.toFixed(4)+' J/m²';
     this.querySelector('.cg-readout span').textContent = `${row.atoms}원자 · ${row.area_A2.toFixed(1)} Å² · ${detail}`;
     this.querySelector('.cg-download').href = file;
-    this.querySelector('.cg-key').innerHTML = (this.slab?['Mn','Ni','Si']:['Cu','Mn','Ni','Si'])
+    this.querySelector('.cg-key').innerHTML = (this.delta?['Cu','Ni','Si']:this.slab?['Mn','Ni','Si']:['Cu','Mn','Ni','Si'])
       .map(el=>`<span><i style="background:${atomColors[el]}"></i>${el}</span>`).join('');
     this.request?.abort();
     const request = this.request = new AbortController();

@@ -1,0 +1,47 @@
+#study-nav,#boundary-nav {display:flex;align-items:center;gap:24px;margin:0 0 20px}
+#study-nav {border-bottom:1px solid var(--line)}
+#study-nav a,#boundary-nav a {color:var(--muted);text-decoration:none;font-weight:600}
+#study-nav a {padding:8px 0 12px;border-bottom:2px solid transparent;margin-bottom:-1px}
+#study-nav a[aria-current=page],#study-nav a:hover {color:var(--ink);border-color:currentColor}
+#boundary-nav {gap:6px}
+#boundary-nav a {padding:6px 14px;border-radius:20px;font-size:13px}
+#boundary-nav a[aria-current=page],cu-study [data-phase][aria-pressed=true] {background:var(--ink);color:var(--bg)}
+cu-study {display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--line);border-radius:12px;font-variant-numeric:tabular-nums;overflow:hidden}
+.cs-results,.cs-view {min-width:0;padding:24px}
+.cs-results {border-right:1px solid var(--line)}
+.cs-title {display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cs-title h2 {font-size:20px;margin:0}
+.cs-title button {font-size:13px;padding:6px 10px}
+cu-study p,cu-study details {font-size:13px;line-height:1.7;color:var(--muted);margin:8px 0 15px;word-break:keep-all}
+cu-study summary,cu-study a {font-size:13px;color:var(--ink);text-underline-offset:3px}
+.cs-bars {display:grid;gap:6px}
+.cs-bars button {display:grid;grid-template-columns:78px 1fr 60px;text-align:left;align-items:center;padding:13px 11px;gap:10px;font-size:14px;background:none;border:1px solid transparent;color:var(--ink);font-weight:500}
+.cs-bars button:hover {background:var(--raised)}
+.cs-bars button[aria-pressed=true] {border-color:var(--ink);background:var(--raised)}
+.cs-bars b {text-align:right}
+.cs-track {height:13px;display:flex;background:var(--soft);border-radius:3px;overflow:hidden}
+.cs-track i {background:#159787;border-radius:3px}
+cu-study[mode=precipitate-morphology] .cs-track {justify-content:end;border-right:1px solid var(--muted)}
+.cs-note {margin:18px 0;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:14px;line-height:1.8;word-break:keep-all}
+.cs-view {display:flex;flex-direction:column;gap:14px}
+.cs-view label {display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.cs-view input {margin:0;accent-color:var(--ink)}
+.cs-stage {position:relative;flex:1;min-height:370px;background:var(--raised);border-radius:8px}
+.cs-stage canvas {position:absolute;width:100%;height:100%;inset:0;color:var(--muted)}
+.cs-stage span {position:absolute;inset:45% 0 auto;text-align:center;color:var(--muted)}
+.cs-slice input {flex:1;min-width:0}
+.cs-slice output {width:40px;text-align:right}
+@media(max-width:880px) {
+ cu-study {grid-template-columns:minmax(0,1fr)}
+ .cs-results,.cs-view {padding:15px}
+ .cs-results {border-right:0;border-bottom:1px solid var(--line)}
+ .cs-stage {min-height:clamp(275px,84vw,400px)}
+}
+@media(max-width:550px) {
+ #study-nav {gap:5px;justify-content:space-between;font-size:clamp(10px,3.15vw,14px);letter-spacing:-.25px}
+ .cs-title h2 {font-size:17px}
+ .cs-bars button {padding:9px 6px;font-size:13px;grid-template-columns:68px 1fr 50px;gap:6px}
+ .cs-note {margin:12px 0;padding:10px;font-size:13px}
+ .cs-view strong {font-size:13px}
+ cug-faces[delta] td button,cug-faces[delta] th {font-size:clamp(8px,2.55vw,12px)}
+}

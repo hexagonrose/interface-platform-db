@@ -70,7 +70,14 @@ footer{align-items:center;gap:12px;flex-wrap:wrap}footer button{font-size:11px;c
 #domain-panel.loading-phase .panel,#domain-panel.loading-phase #crystalium{display:none}.seg-chart{display:grid;gap:3px;margin:14px 0}.seg-chart button{display:grid;grid-template-columns:8em 1fr 6em;align-items:center;text-align:left;font-size:12px}.seg-chart button span:last-child{text-align:right;font-variant-numeric:tabular-nums}.seg-chart i{position:relative;height:14px;background:linear-gradient(to right,transparent calc(50% - 1px),var(--muted) 50%,transparent 50%)}.seg-chart b{position:absolute;height:8px;top:3px;background:var(--muted)}.seg-chart [aria-pressed=true]{outline:1px solid currentColor}.seg-chart [aria-pressed=true] b{background:currentColor}
 .site-filter{display:flex;flex-wrap:wrap;gap:5px}.site-filter [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg-chart button{grid-template-columns:minmax(7em,1fr) minmax(42px,2fr) minmax(8em,1fr);gap:4px}.seg-chart i{border-bottom:1px solid var(--line)}.seg-chart b,.seg-chart [aria-pressed=true] b{top:4px;width:9px;height:9px;border-radius:50%;transform:translateX(-50%);background:var(--site-color)}.seg-chart [aria-pressed=true] b{outline:1px solid var(--ink);outline-offset:2px}.site-axis{text-align:center}.seg-numbers{margin:12px 0}.seg-numbers summary{cursor:pointer}#seg-pins button{background:var(--site-color);color:white;text-shadow:0 1px 2px #333}#seg-pins button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px;z-index:1}
 @media(min-width:1100px){#screen-panel,#segregation-panel{grid-template-columns:minmax(0,1fr) minmax(360px,1fr)}#screen-visual,#segregation-visual{grid-row:1;grid-column:1;border-left:0;border-right:1px solid var(--line)}.segregation-controls{grid-column:2;grid-row:1}}
-.pair-resources{border-top:1px solid var(--line);padding:12px 16px}.pair-resources>summary{font-weight:600}.pair-resources>dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.pair-resources dd{margin:0}.pes-method{display:block;color:var(--muted);margin:0 16px 8px}#gb-facets button span>small{display:block}#gb-facets button{grid-template-columns:minmax(154px,1fr) minmax(28px,4fr) auto}</style><link rel="stylesheet" href="05_cug_faces/view.css"><script defer src="05_cug_faces/view.js"></script></head><body><header><div class="header-inner"><div class="brand"><span class="logo">ip</span>Interface DB</div><nav class="domain-tabs" role="tablist" aria-label="데이터 분야"><button role="tab" id="tab-surface" aria-controls="domain-content" data-kind="surface">Surface</button><button role="tab" id="tab-interface" aria-controls="domain-content" data-kind="interface">Interface</button><button role="tab" id="tab-solute" aria-controls="domain-content" data-kind="solute">Solute</button></nav><button id="theme-toggle" aria-label="다크 모드" aria-pressed="false">다크 모드</button></div></header><main><div id="domain-content" role="tabpanel" aria-labelledby="tab-surface"><div class="intro"><h1 id="domain-title">Interface</h1><p id="domain-description"></p></div><div id="interface-selection" hidden><div id="pair-choices" role="group" aria-label="interface 물질 쌍" hidden></div><a href="05_cug_faces/compare.html" style="font-weight:600;padding:7px 0;color:var(--ink)">Cu/G상 · Cu/δ-Ni₂Si 계면에너지 비교 →</a><div id="interface-set-control" hidden><label for="interface-set">계산 세트</label><select id="interface-set"></select><span id="interface-set-label" class="muted" hidden></span></div></div><div id="domain-panel"><div id="solute-controls" hidden></div><p id="surface-load-status" role="status" hidden></p><div id="surface-elements" hidden></div><section class="discovery"><details id="elements" class="element-panel"><summary>원소 선택<span id="element-selection" role="status">전체 원소</span></summary><div class="element-body"><div class="periodic-scroll"><div id="periodic" class="periodic" role="group" aria-label="원소 선택 주기율표"></div></div><div class="element-caption"><button id="clear-elements">선택 해제</button><span class="muted">여러 원소 선택: 모두 포함하는 자료 · 테두리: 데이터 있음 · 검정: 선택됨</span></div></div></details><div class="toolbar" id="primary-filters"><div><label for="host">host</label><select id="host"><option value="">전체 host</option></select></div><div><label for="property">물성</label><select id="property"><option value="">전체 물성</option><option value="solute_formation_energy">solute formation energy</option><option value="work_of_adhesion">work of adhesion</option><option value="interface_energy">interface energy</option><option value="surface_energy">surface energy · Wulff</option></select></div><button id="reset">초기화</button></div>
+.pair-resources{border-top:1px solid var(--line);padding:12px 16px}.pair-resources>summary{font-weight:600}.pair-resources>dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.pair-resources dd{margin:0}.pes-method{display:block;color:var(--muted);margin:0 16px 8px}#gb-facets button span>small{display:block}#gb-facets button{grid-template-columns:minmax(154px,1fr) minmax(28px,4fr) auto}</style><link rel="stylesheet" href="05_cug_faces/view.css"><script defer src="05_cug_faces/view.js"></script><link rel="stylesheet" href="05_cug_faces/study.css"><script defer src="05_cug_faces/study.js"></script></head><body><header><div class="header-inner"><div class="brand"><span class="logo">ip</span>Interface DB</div><nav class="domain-tabs" role="tablist" aria-label="데이터 분야"><button role="tab" id="tab-surface" aria-controls="domain-content" data-kind="surface">Surface</button><button role="tab" id="tab-interface" aria-controls="domain-content" data-kind="interface">Interface</button><button role="tab" id="tab-solute" aria-controls="domain-content" data-kind="solute">Solute</button></nav><button id="theme-toggle" aria-label="다크 모드" aria-pressed="false">다크 모드</button></div></header><main><div id="domain-content" role="tabpanel" aria-labelledby="tab-surface"><div class="intro"><h1 id="domain-title">Interface</h1><p id="domain-description"></p></div><nav id="study-nav" aria-label="Interface 연구 주제" hidden>
+<a href="#cugphase-mpa?view=overview">Interface</a>
+<a href="#grain-film">Grain Boundary</a>
+<a href="#precipitate-morphology">Precipitate Morphology</a>
+</nav>
+<nav id="boundary-nav" aria-label="결정립계 모델" hidden><a href="#grain-film">Cu / 석출상 / Cu</a><a href="#grain-boundary?type=twist&amp;model=omni">Cu / Cu · Σ5</a></nav>
+<div id="study-content" hidden></div>
+<div id="interface-selection" hidden><div id="pair-choices" role="group" aria-label="interface 물질 쌍" hidden></div><a href="05_cug_faces/compare.html" style="font-weight:600;padding:7px 0;color:var(--ink)">Cu/G상 · Cu/δ-Ni₂Si 계면에너지 비교 →</a><div id="interface-set-control" hidden><label for="interface-set">계산 세트</label><select id="interface-set"></select><span id="interface-set-label" class="muted" hidden></span></div></div><div id="domain-panel"><div id="solute-controls" hidden></div><p id="surface-load-status" role="status" hidden></p><div id="surface-elements" hidden></div><section class="discovery"><details id="elements" class="element-panel"><summary>원소 선택<span id="element-selection" role="status">전체 원소</span></summary><div class="element-body"><div class="periodic-scroll"><div id="periodic" class="periodic" role="group" aria-label="원소 선택 주기율표"></div></div><div class="element-caption"><button id="clear-elements">선택 해제</button><span class="muted">여러 원소 선택: 모두 포함하는 자료 · 테두리: 데이터 있음 · 검정: 선택됨</span></div></div></details><div class="toolbar" id="primary-filters"><div><label for="host">host</label><select id="host"><option value="">전체 host</option></select></div><div><label for="property">물성</label><select id="property"><option value="">전체 물성</option><option value="solute_formation_energy">solute formation energy</option><option value="work_of_adhesion">work of adhesion</option><option value="interface_energy">interface energy</option><option value="surface_energy">surface energy · Wulff</option></select></div><button id="reset">초기화</button></div>
 <details id="filters"><summary>상세 필터 <span id="filter-count"></span></summary><div class="toolbar"><div><label for="solute">solute</label><select id="solute"><option value="">전체 원소</option></select></div><div><label for="quality">검증 범위</label><select id="quality"><option value="">전체 범위</option><option value="source_checked">원본 에너지 대조</option><option value="exploratory">탐색 계산</option><option value="convergence_checked">두께·진공 검사</option><option value="legacy">기존 결과</option></select></div></div></details>
 </section><p id="segregation-discovery" class="muted" hidden>solute 계산 · <button id="open-segregation">Segregation</button></p><p id="interface-summary" class="muted" hidden></p><p id="surface-prompt" role="status" hidden></p><div class="result-picker"><div id="record-choices" role="group" aria-label="물질 및 계산 선택"></div><span id="count" class="muted" role="status"></span></div>
 <section id="crystalium" hidden><label>결정상 <select id="crystal-phase"></select></label><div id="crystal-data"></div></section>
@@ -119,19 +126,34 @@ const pairOf=r=>r.materials.join(' / '),pairLabel=r=>pairOf(r).replace('Ni2Si','
 const domainInfo={interface:['Interface',''],solute:['Solute',''],surface:['Surface · Wulff','']};
 function setCategory(kind,id=null){
  category=kind;
- const gb=kind==='grain-boundary',top=gb?'interface':kind;
+ const gb=kind==='grain-boundary',film=kind==='grain-film',morph=kind==='precipitate-morphology';
+ const top=gb||film||morph?'interface':kind;
+ $('study-nav').hidden=top!=='interface';
+ $('boundary-nav').hidden=!(film||gb);
+ for(const nav of ['study-nav','boundary-nav']){
+  const selected=nav==='study-nav'?(morph?2:film||gb?1:0):Number(gb);
+  [...$(nav).children].forEach((link,i)=>link.setAttribute('aria-current',i===selected?'page':'false'));
+ }
+ $('study-content').hidden=!(film||morph);
+ $('study-content').replaceChildren();
  $('domain-content').setAttribute('aria-labelledby','tab-'+top);
- $('interface-selection').hidden=top!=='interface';
+ $('interface-selection').hidden=kind!=='interface';
  for(const button of document.querySelectorAll('[data-kind]')){
   const active=button.dataset.kind===top;
   button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
  }
  $('domain-title').textContent=domainInfo[top][0];$('domain-description').textContent=domainInfo[top][1];$('domain-description').hidden=!domainInfo[top][1];
- $('domain-panel').hidden=gb;$('gb-panel').hidden=!gb;
+ $('domain-panel').hidden=gb||film||morph;$('gb-panel').hidden=!gb;
+ if(film||morph){
+  stopPlayback();
+  const panel=document.createElement('cu-study');
+  panel.setAttribute('mode',kind);
+  $('study-content').append(panel);
+  return
+ }
  if(gb){
   stopPlayback();
   $('interface-set-control').hidden=true;
-  renderPairChoices(DB.records.filter(r=>r.kind==='interface'),'Cu / Cu');
   gbModel=Object.hasOwn(gbModels,hashState().params.get('model'))?hashState().params.get('model'):'dft';showBoundary(id);return
  }
  document.querySelector('.discovery').hidden=true;
@@ -161,7 +183,7 @@ function setCategory(kind,id=null){
  filter(id);
 }
 for(const button of document.querySelectorAll('[data-kind]')){
- button.onclick=()=>{const kind=button.dataset.kind;setCategory(kind);if(kind==='interface')setView('overview');if(button.dataset.kind==='solute')window.scrollTo(0,0)};
+ button.onclick=()=>{const kind=button.dataset.kind;setCategory(kind,kind==='interface'?'cugphase-mpa':null);if(kind==='interface')setView('overview');if(button.dataset.kind==='solute')window.scrollTo(0,0)};
  button.onkeydown=e=>{if(button.getAttribute('role')!=='tab')return;const tabs=[...button.parentElement.querySelectorAll('[role=tab]')],i=tabs.indexOf(button);let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();tabs[next].click();tabs[next].focus()};
 }
 $('clear-elements').onclick=()=>{selectedElements.clear();filter()};
@@ -526,7 +548,7 @@ for(const id of filterIds)$(id).addEventListener('input',filter);$('reset').oncl
 function renderPairChoices(records,selected){
  $('pair-choices').hidden=false;
  const pairs=[...new Set(records.map(pairOf))];
- $('pair-choices').innerHTML=pairs.map(pair=>{const rows=records.filter(r=>pairOf(r)===pair);return `<button data-pair="${esc(pair)}" aria-pressed="${pair===selected}">${esc(pairLabel(rows[0]))}<small>${pair==='Cu / G-phase' ? `면 조합 ${DB.cug_faces.faces.length**2}개 · 종결면별 ${DB.cug_faces.interfaces.length}건` : `면 조합 ${new Set(rows.map(r=>r.face_pair||r.title)).size}개 · 계산 ${rows.length}건`}</small></button>`}).join('')+`<button data-pair="Cu / Cu" aria-pressed="${selected==='Cu / Cu'}">Cu / Cu<small>면 조합 2개 · Σ5 결정립계</small></button>`;
+ $('pair-choices').innerHTML=pairs.map(pair=>{const rows=records.filter(r=>pairOf(r)===pair);return `<button data-pair="${esc(pair)}" aria-pressed="${pair===selected}">${esc(pairLabel(rows[0]))}<small>${pair==='Cu / Ni2Si' ? `면 조합 48개 · 종결면별 ${DB.cug_faces.delta.length}건` : pair==='Cu / G-phase' ? `면 조합 ${DB.cug_faces.faces.length**2}개 · 종결면별 ${DB.cug_faces.interfaces.length}건` : `면 조합 ${new Set(rows.map(r=>r.face_pair||r.title)).size}개 · 계산 ${rows.length}건`}</small></button>`}).join('');
 }
 function renderInterfaceChoices(){
  const active=category==='interface';$('segregation-discovery').hidden=!active||!(hasScreen()||hasSegregation());$('pair-choices').hidden=!active;$('interface-summary').hidden=!active;
@@ -544,14 +566,7 @@ $('interface-set').onchange=()=>{select(pairSets(pairOf(entry)).find(x=>x.group=
 $('pair-choices').onclick=e=>{
  const pair=e.target.closest('[data-pair]')?.dataset.pair;
  if(!pair)return;
- if(pair==='Cu / Cu'){
-  if(category!=='grain-boundary')location.hash='grain-boundary?type=twist&model=omni';
- }else if(category==='grain-boundary'){
-  const row=DB.records.find(r=>r.kind==='interface'&&pairOf(r)===pair&&r.conditions.builder)||DB.records.find(r=>r.kind==='interface'&&pairOf(r)===pair);
-  setCategory('interface',pair==='Cu / Ni2Si'?primaryId(pair):row.id);setView('overview');
- }else{
-  select(primaryId(pair));if(currentView!=='overview')setView('overview');
- }
+ select(primaryId(pair));if(currentView!=='overview')setView('overview');
  $('pair-choices').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 };
 const setLabel=r=>r.comparison_label||(r.property==='work_of_adhesion'?'기존 6층 · 2×2 shift · 탐색':'기존 축완화 · 벌크 참조');
@@ -587,7 +602,7 @@ function renderOverview(){
  const viewer=`<iframe id="overview-pes" title="${esc(b.face_pair||pairLabel(b))} 미끄럼 에너지 지도와 원자 구조" src="${b.id==='builder-cu100-ni100-c1'&&!uploadedPesRecords[b.id]?'gap-pes.html':'pes.html'}?embed=1&amp;summary=1&amp;record=${encodeURIComponent(b.id)}&amp;at=reference${periodicOnly?'&amp;periodic=1':''}&amp;v=pair-views-1204"></iframe>`;
  $('comparison-resource').innerHTML=pairOf(b)==='Cu / Ni'?'<a href="periodic_pes.html">무진공 지도 3개 비교</a>':'별도 비교 지도 미수록';
  $('seg-resource').textContent=hasScreen()?'용질 '+DB.segregation_screen.solutes.length+'종 · 자리별 에너지':hasSegregation()?'Al · 자리별 에너지':'미수록';
- const cuG=b.id==='cugphase-mpa'?'<cug-faces></cug-faces><div class="cug-pes-label">기존 기준 구조의 미끄럼 PES · 위 면 조합 선택과 독립</div>':'';
+ const cuG=b.id==='cugphase-mpa'||periodicOnly?`<cug-faces${periodicOnly?' delta':''}></cug-faces><div class="cug-pes-label">기준 구조의 미끄럼 PES · 위 면 조합 선택과 독립</div>`:'';
  $('overview-panel').innerHTML=cuG+viewer+facetChart()+
   (b.id==='builder-al111-zn001-c4'?'<iframe id="lattice-match" title="Al(111) / Zn(001) 격자 정합" src="lattice-match.html?embed=1"></iframe>':'');
 }
@@ -637,7 +652,7 @@ function surfaceChart(){
 }
 const siteLabels={lower_contact_1:'아래 interface 1',lower_contact_2:'아래 interface 2',upper_contact_1:'위 interface 1',upper_contact_2:'위 interface 2',interior_1:'내부 기준 1',interior_2:'내부 자리 2'};
 $('open-segregation').onclick=()=>{const v=hasScreen()?'screen':'segregation';setView(v);$(v+'-panel').scrollIntoView({block:'start'});$('view-'+v).focus()};
-function navigateHash(){const state=hashState();if(state.id==='grain-boundary'){setCategory('grain-boundary',state.params.get('type'));return}const row=DB.records.find(r=>r.id===state.id);setCategory(row?.kind||(['surface','interface','solute'].includes(state.id)?state.id:'surface'),row?.id);if(entry?.id==='gphase-surface-structures'&&state.params.get('view')==='slab'){
+function navigateHash(){const state=hashState();if(['grain-film','precipitate-morphology'].includes(state.id)){setCategory(state.id);return}if(state.id==='grain-boundary'){setCategory('grain-boundary',state.params.get('type'));return}const row=DB.records.find(r=>r.id===state.id);setCategory(row?.kind||(['surface','interface','solute'].includes(state.id)?state.id:'surface'),row?.id);if(entry?.id==='gphase-surface-structures'&&state.params.get('view')==='slab'){
  setView('slab');
  customElements.whenDefined('cug-faces').then(()=>$('cug-slab-library')?.scrollIntoView({block:'start'}));
  return
